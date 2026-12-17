@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Nusantara Chronicle
 
 Atlas dan arsip interaktif berbahasa Indonesia. Next.js App Router membuat halaman utama dan semua halaman bab secara statis. Interaksi berjalan di browser tanpa akun atau layanan basis data.
@@ -23,3 +24,6 @@ Relief lokal menggunakan [Natural Earth 1:10m](https://www.naturalearthdata.com/
 
 Aset siap pakai sudah tersedia. Untuk menghasilkan ulang relief, siapkan Python dengan NumPy, SciPy, dan Pillow lalu jalankan `python scripts/get.py`, `python scripts/terrain.py`, dan `python scripts/terrain.py mobile` dari akar proyek. Proses ini memerlukan internet. Build Next.js tidak menjalankan skrip tersebut.
 
+=======
+# Sejarah-Nusantara
+>>>>>>> 7ca9de9d8c1d50bf69f1f964d3702622bc952eb8
