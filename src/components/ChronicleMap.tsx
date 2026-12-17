@@ -1,12 +1,19 @@
 import { motion } from "motion/react";
+import EraRoute, { Hatch } from "./EraRoute";
+import { profiles, entrance } from "@/lib/era-motion";
+import type { Era } from "@/data/nusantara";
 import type { Frame } from "@/data/chronicle";
 
 export default function ChronicleMap({
+  ready,
+  era,
   frames,
   index,
   jump,
   reduced,
 }: {
+  ready: boolean;
+  era: Era;
   frames: Frame[];
   index: number;
   jump: (n: number) => void;
@@ -19,38 +26,42 @@ export default function ChronicleMap({
     prior?.region.plate === region.plate ? region.marks[prior.focus] : null;
   const r = 22 + index * 4;
   const trace =
-    route ??
-    (region.plate !== "karst" && previous && previous !== region.marks[focus]
-      ? "M" +
-        previous[1] +
-        " " +
-        previous[2] +
-        " Q" +
-        (x + previous[1]) / 2 +
-        " " +
-        (Math.min(y, previous[2]) - 32) +
-        " " +
-        x +
-        " " +
-        y
-      : "M" +
-        (x - r) +
-        " " +
-        y +
-        "a" +
-        r +
-        " " +
-        r * 0.65 +
-        " 0 1 1 " +
-        2 * r +
-        " 0a" +
-        r +
-        " " +
-        r * 0.65 +
-        " 0 1 1 " +
-        -2 * r +
-        " 0");
-  const duration = reduced ? 0 : 0.75;
+    era === 3 && previous && previous !== region.marks[focus]
+      ? "M" + previous[1] + " " + previous[2] + " L" + x + " " + y
+      : (route ??
+        (region.plate !== "karst" &&
+        previous &&
+        previous !== region.marks[focus]
+          ? "M" +
+            previous[1] +
+            " " +
+            previous[2] +
+            " Q" +
+            (x + previous[1]) / 2 +
+            " " +
+            (Math.min(y, previous[2]) - 32) +
+            " " +
+            x +
+            " " +
+            y
+          : "M" +
+            (x - r) +
+            " " +
+            y +
+            "a" +
+            r +
+            " " +
+            r * 0.65 +
+            " 0 1 1 " +
+            2 * r +
+            " 0a" +
+            r +
+            " " +
+            r * 0.65 +
+            " 0 1 1 " +
+            -2 * r +
+            " 0"));
+  const duration = reduced ? 0 : profiles[era].ink;
   const marks = region.marks.map(([name, px, py, lx, ly, referenceYear], m) => {
     const first = frames.findIndex(
       (f) => f.region.plate === region.plate && f.focus === m,
@@ -99,7 +110,7 @@ export default function ChronicleMap({
           height={44}
           rx="5"
           stroke={selected ? "#832f10" : "#977953"}
-          fill={selected ? "#953313" : "#fffbef"}
+          fill={selected ? "var(--era-accent)" : "#fffbef"}
         />
         <text
           x={lx}
@@ -120,20 +131,25 @@ export default function ChronicleMap({
           {date}
         </text>
         {selected && (
-          <circle
+          <motion.circle
+            key={index}
+            initial={reduced ? false : entrance(era)}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={profiles[era].transition}
+            className={era === 4 ? "beacon" : undefined}
             cx={px}
             cy={py}
             r="14"
-            fill="#9a3412"
+            fill="var(--era-tint)"
             fillOpacity=".23"
-            stroke="#9a3412"
+            stroke="var(--era-accent)"
           />
         )}
         <circle
           cx={px}
           cy={py}
           r={selected ? 8 : 5}
-          fill="#9a3412"
+          fill="var(--era-accent)"
           stroke="#fffaf0"
           strokeWidth="2"
         />
@@ -149,6 +165,7 @@ export default function ChronicleMap({
       textAnchor="middle"
     >
       <defs>
+        <Hatch />
         <pattern
           id="ticks"
           width="60"
@@ -212,22 +229,31 @@ export default function ChronicleMap({
           transform={
             "translate(" + x + " " + y + ") scale(" + (1 + index * 0.09) + ")"
           }
-          d="M-55 -7Q-49 -44 -16 -38T31 -42 Q65 -30 61 2T24 34 Q-12 55 -45 27Z"
-          fill="#a94016"
-          fillOpacity=".13"
-          stroke="#9a3412"
+          d={
+            era === 3
+              ? "M-51 -36L36 -41L58 15L-15 40L-55 21Z"
+              : "M-55 -7Q-49 -44 -16 -38T31 -42 Q65 -30 61 2T24 34 Q-12 55 -45 27Z"
+          }
+          fill={era === 3 ? "url(#survey-lines)" : "var(--era-tint)"}
+          fillOpacity={era === 3 ? 0.5 : 0.13}
+          stroke="var(--era-accent)"
           strokeOpacity=".45"
           strokeDasharray="4 3"
         />
-        <motion.path
+        <EraRoute
           d={trace}
-          stroke="#a1330c"
-          strokeWidth="3.3"
-          fill="none"
-          strokeLinecap="round"
-          initial={{ pathLength: reduced ? 1 : 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration, ease: "easeInOut" }}
+          era={era}
+          live={ready && !reduced}
+          small
+          travel={
+            region.plate === "bahari" ||
+            region.plate === "musi" ||
+            !!(
+              previous &&
+              previous !== region.marks[focus] &&
+              (era === 2 || era === 4)
+            )
+          }
         />
       </motion.g>
       {marks.filter((_, i) => i !== focus)}

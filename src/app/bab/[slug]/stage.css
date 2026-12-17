@@ -1,4 +1,5 @@
 .chronicle {
+  --rust: #9a3d22;
   overflow: hidden;
   grid-template-columns: minmax(0, 1fr);
 }
@@ -85,6 +86,79 @@
   width: 38px;
   justify-content: center;
 }
+.artWindow,
+.illustration,
+.lens,
+.lens img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.artWindow {
+  overflow: hidden;
+}
+.hotspot {
+  transition: transform 0.3s ease-out;
+  position: absolute;
+  translate: -50% -50%;
+  border: 2px solid #fff6df;
+  color: #fff6df;
+  background: #9a3d22;
+  box-shadow:
+    0 0 0 5px #fff7da6b,
+    0 2px 10px #20160499;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font: 600 15px var(--mono);
+}
+.hotspot[aria-pressed="true"] {
+  transform: translateY(-40px);
+  background: #faf9f5;
+  color: #9a3d22;
+}
+.focusNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  gap: 5px;
+  color: var(--rust);
+}
+.optionalScene {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #695444;
+  font-size: 12px;
+  font-weight: 600;
+  align-self: start;
+  min-height: 32px;
+}
+.optionalScene:hover {
+  text-decoration: underline;
+}
+.chronicle .story .copy {
+  flex: 1;
+  gap: 18px;
+  padding: clamp(18px, 2.5vw, 36px);
+}
+.chronicle .story h2 {
+  font-size: clamp(25px, 2.5vw, 36px);
+  line-height: 1.13;
+}
+.chronicle .textBlock {
+  gap: 16px;
+}
+.chronicle .story p {
+  font-size: clamp(14px, 1.2vw, 17px);
+}
+.chronicle .plateFoot {
+  min-height: 52px;
+}
 .viewport {
   position: relative;
   aspect-ratio: 3/2;
@@ -133,20 +207,6 @@
 }
 .chronicle .story {
   background: var(--paper);
-}
-.print {
-  height: clamp(130px, 13vw, 188px);
-  position: relative;
-  overflow: hidden;
-  background: #eee4ce;
-}
-.print > div,
-.chronicle .print img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .chronicle .copy {
   gap: 12px;
@@ -204,9 +264,6 @@
   .chronicle .stage {
     border-bottom: 1px solid var(--line);
   }
-  .chronicle .story .print {
-    height: clamp(126px, 38vw, 225px);
-  }
 }
 @media (max-width: 390px) {
   .chronicle .modes button {
@@ -223,5 +280,143 @@
   }
   .plateFoot {
     padding-inline: 9px;
+  }
+}
+/* Each face shows one half of the same print as the underlying stage. */
+.turnScene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  perspective: 1100px;
+  overflow: clip;
+  --turn: -179.9deg;
+  --hinge: 0%;
+  --side: 50%;
+  --other: 0%;
+}
+.reverseTurn {
+  --turn: 179.9deg;
+  --hinge: 100%;
+  --side: 0%;
+  --other: 50%;
+}
+.turnLeaf,
+.leafShadow,
+.recto,
+.verso,
+.leafPrint {
+  position: absolute;
+  inset: 0;
+}
+.turnLeaf,
+.leafShadow {
+  width: 50%;
+  left: var(--side);
+  transform-origin: var(--hinge) 50%;
+}
+.turnLeaf {
+  transform-style: preserve-3d;
+  animation: paperTurn 0.68s cubic-bezier(0.42, 0.04, 0.24, 1) both;
+}
+.recto,
+.verso {
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #faf7ec;
+  box-shadow: 0 2px 12px #3b250f40;
+  transform: translateZ(0.6px);
+}
+.verso {
+  transform: rotateY(180deg) translateZ(0.6px);
+}
+.leafPrint {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  width: 200%;
+  background: linear-gradient(90deg, #e5dbc3, #fbf7eb 30%, #efe4cb);
+  color: #9a3d22;
+  font: 500 14px var(--mono);
+}
+.leafPrint strong {
+  font: 550 clamp(18px, 2vw, 27px) var(--serif);
+}
+.recto .leafPrint,
+.reverseTurn .verso .leafPrint {
+  left: -100%;
+}
+.verso .leafPrint,
+.reverseTurn .recto .leafPrint {
+  left: 0;
+}
+.leafPrint img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.recto:after,
+.verso:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #30190588,
+    transparent 22%,
+    #fffae770 76%,
+    #59331544 97%,
+    #fff7d9 100%
+  );
+  animation: leafShade 0.68s both;
+}
+.verso:after,
+.reverseTurn .recto:after {
+  transform: scaleX(-1);
+}
+.reverseTurn .verso:after {
+  transform: none;
+}
+.leafShadow {
+  background: linear-gradient(90deg, #35190899, #4725110a);
+  animation: castShadow 0.68s both;
+}
+.reverseTurn .leafShadow {
+  background: linear-gradient(-90deg, #35190899, #4725110a);
+}
+@keyframes paperTurn {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(var(--turn));
+  }
+}
+@keyframes leafShade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45%,
+  55% {
+    opacity: 1;
+  }
+}
+@keyframes castShadow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40%,
+  60% {
+    opacity: 0.9;
+  }
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(-1);
   }
 }

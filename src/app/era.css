@@ -1,0 +1,223 @@
+.atlas .tabs button {
+  position: relative;
+  isolation: isolate;
+}
+.atlas .tabs [aria-pressed="true"] {
+  background: transparent !important;
+  border-color: transparent;
+}
+.eraPill {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--era-accent);
+}
+.atlas :is(.plate, .timeline),
+.chronicle .chronology {
+  --rust: var(--era-accent);
+}
+.atlas .halo {
+  background: var(--era-tint);
+  transition: none;
+  box-shadow: 0 0 0 1px var(--era-tint);
+}
+.atlas .pin .dot {
+  box-shadow:
+    0 0 0 1px var(--era-accent),
+    0 1px 4px #33251545;
+}
+.atlas .pin[data-lit="true"],
+.atlas .pin:hover {
+  z-index: 4;
+}
+.atlas .pin[data-lit="true"] .tag {
+  background: var(--era-accent);
+  color: white;
+  border-color: var(--era-accent);
+}
+.cameraFrame {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.tourNote,
+.eraStamp {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  left: 50%;
+  translate: -50% 0;
+  background: #fffaf0f5;
+  color: var(--era-accent);
+  border: 1px solid var(--era-accent);
+  z-index: 6;
+}
+.tourNote {
+  top: 10px;
+  max-width: calc(100% - 112px);
+  width: max-content;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: clamp(10px, 1vw, 13px);
+  border-radius: 6px;
+  gap: 6px;
+}
+.tourNote span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.tourNote svg {
+  flex: none;
+}
+.eraStamp {
+  pointer-events: none;
+  padding: 6px 16px;
+  font: 600 clamp(16px, 2vw, 26px) var(--serif);
+  top: 43%;
+  white-space: nowrap;
+  rotate: -4deg;
+  border: 3px double;
+  letter-spacing: 0.02em;
+}
+.tourNeedle {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  pointer-events: none;
+  z-index: 4;
+}
+.tourNeedle i {
+  display: block;
+  margin-left: -2px;
+  width: 4px;
+  height: 100%;
+  background: var(--era-accent);
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.tourNeedle i:before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  transform: translate(-3px, -2px) rotate(45deg);
+  background: inherit;
+}
+.timevalue {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 899px) {
+  .rest .tourNote {
+    max-width: 61%;
+    left: 6px;
+    translate: 0;
+    top: 5px;
+    padding: 4px 7px;
+  }
+  .rest .eraStamp {
+    top: auto;
+    bottom: 6px;
+    font-size: 13px;
+    padding: 3px 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .northRose,
+  .atlasShip,
+  .beacon {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .northRose {
+    animation: compassSwing 6s ease-in-out infinite;
+  }
+  .atlasShip {
+    animation: roll 5.8s ease-in-out infinite;
+  }
+  .swells,
+  .wake {
+    animation: water 4s ease-in-out infinite alternate;
+  }
+  .pin[data-era="4"] .halo,
+  .pin[data-lit="true"] .halo,
+  .beacon {
+    animation: transmit 2.6s ease-out infinite;
+  }
+  .pin[data-era="2"]:is([aria-expanded="true"], [data-lit="true"]) .dot {
+    animation: seal 0.42s ease-out;
+  }
+  .pin[data-era="0"] .halo {
+    animation: bleed 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@keyframes compassSwing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes roll {
+  0%,
+  100% {
+    transform: translateY(2px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+@keyframes water {
+  from {
+    opacity: 0.07;
+    transform: translateX(-3px);
+  }
+  to {
+    opacity: 0.14;
+    transform: translateX(4px);
+  }
+}
+@keyframes transmit {
+  from {
+    transform: scale(0.5);
+    opacity: 0.48;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes seal {
+  from {
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes bleed {
+  from {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  to {
+    opacity: 0.21;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .routePage {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .atlas *,
+  .chronicle * {
+    transition: none !important;
+  }
+}

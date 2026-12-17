@@ -2,6 +2,10 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/fraunces";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import "./era.css";
+import BookPassage from "@/components/BookPassage";
+import "@/components/shelf.css";
+import "./binding.css";
 import Header from "@/components/Header";
 import { chapters } from "@/data/nusantara";
 export const metadata = {
@@ -9,7 +13,17 @@ export const metadata = {
     "Nusantara Chronicle — Atlas & Arsip Interaktif Sejarah Kepulauan Nusantara",
   description:
     "Peta interaktif dan arsip sejarah tujuh wilayah Nusantara, dari seni cadas hingga penyerahan kedaulatan 1949.",
-  icons: { apple: "/apple-icon.svg" },
+  icons: {
+    apple: {
+      url: "/icons/apple-touch-icon.png",
+      sizes: "180x180",
+      type: "image/png",
+    },
+    icon: [
+      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/favicon-16.png", sizes: "16x16", type: "image/png" },
+    ],
+  },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -23,7 +37,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             period,
           }))}
         />
-        {children}
+        <BookPassage>{children}</BookPassage>
         <footer className="wrap flex flex-wrap justify-between gap-3">
           <strong>Nusantara Chronicle</strong>
           <span>

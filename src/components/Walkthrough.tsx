@@ -7,6 +7,9 @@ import {
   ArrowLeft,
   ArrowRight,
   Map,
+  Images,
+  ZoomIn,
+  ZoomOut,
   Box,
   ScrollText,
 } from "lucide-react";
@@ -19,40 +22,56 @@ import {
 import Diorama from "./Diorama";
 import ChronicleMap from "./ChronicleMap";
 import Image from "next/image";
+import { illustrations } from "@/data/illustrations";
+import { paint, profiles } from "@/lib/era-motion";
+import type { Era } from "@/data/nusantara";
 import type { Frame } from "@/data/chronicle";
 
 export default function Walkthrough({
   steps,
-  cover,
+  era,
   slug,
 }: {
   steps: Frame[];
-  cover: string;
+  era: Era;
   slug: string;
 }) {
   const [i, go] = useState(0),
     [running, run] = useState(false),
     [cinema, watch] = useState(false);
+  const [mapMode, setMapMode] = useState(false),
+    [zoom, setZoom] = useState(false);
+  const [leaf, setLeaf] = useState<{ from: number; to: number } | null>(null);
   const group = useId();
-  const reduced = !!useReducedMotion();
+  const preference = useReducedMotion();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const reduced = ready && !!preference;
   const battle = steps.findIndex((s) => s.scene === "clash");
   const step = steps[i];
   const sceneActive = cinema && step.scene === "clash";
   const end = i === steps.length - 1;
+  function turn(n: number) {
+    setLeaf(n !== i && !sceneActive && !reduced ? { from: i, to: n } : null);
+    go(n);
+  }
   useEffect(() => {
     if (!running || sceneActive) return;
     const id = setTimeout(() => {
+      setZoom(false);
       if (end) run(false);
-      else go(i + 1);
+      else turn(i + 1);
     }, 6000);
     return () => clearTimeout(id);
-  }, [running, i, end, sceneActive]);
+  }, [running, i, end, sceneActive, reduced]);
   function jump(n: number) {
+    setZoom(false);
     watch(false);
     run(false);
-    go(n);
+    turn(n);
   }
   function view3D() {
+    setLeaf(null);
     if (!step.scene) go(battle);
     watch(true);
     run(!reduced);
@@ -61,7 +80,13 @@ export default function Walkthrough({
   const hidden = { opacity: 0, y: reduced ? 0 : 6 };
   const visible = { opacity: 1, y: 0 };
   const year = step.date;
-  const art = slug === "majapahit" ? "/majapahit-" + i + ".webp" : cover;
+  const [x, y, caption] = illustrations[slug][i];
+  const point = x + "% " + y + "%";
+  const camera = {
+    duration: reduced ? 0 : 0.7,
+    ease: [0.22, 1, 0.36, 1] as const,
+  };
+  const art = "/" + slug + "-" + i + ".webp";
   function narrative(s: Frame) {
     return (
       <>
@@ -77,6 +102,7 @@ export default function Walkthrough({
   return (
     <section
       className="paper walkthrough chronicle"
+      style={paint(era)}
       aria-label="Kronologi interaktif"
     >
       <LayoutGroup id={group}>
@@ -91,7 +117,10 @@ export default function Walkthrough({
               <span>{s.dateLabel}</span>
               <i />
               {n === i && (
-                <motion.b layoutId="active-year" transition={transition} />
+                <motion.b
+                  layoutId="active-year"
+                  transition={reduced ? transition : profiles[era].transition}
+                />
               )}
             </button>
           ))}
@@ -100,16 +129,26 @@ export default function Walkthrough({
       <div className="stage">
         <div className="modes">
           <div>
-            <button aria-pressed={!sceneActive} onClick={() => jump(i)}>
-              <Map />
-              Diagram
+            <button
+              aria-pressed={!sceneActive && !mapMode}
+              onClick={() => {
+                jump(i);
+                setMapMode(false);
+              }}
+            >
+              <Images />
+              Ilustrasi
             </button>
-            {battle >= 0 && (
-              <button aria-pressed={sceneActive} onClick={view3D}>
-                <Box />
-                Adegan 3D
-              </button>
-            )}
+            <button
+              aria-pressed={!sceneActive && mapMode}
+              onClick={() => {
+                jump(i);
+                setMapMode(true);
+              }}
+            >
+              <Map />
+              Peta &amp; Alur
+            </button>
           </div>
           <div className="playback">
             <button aria-label="Reset" onClick={() => jump(0)}>
@@ -119,7 +158,7 @@ export default function Walkthrough({
               className="play"
               aria-label={running ? "Jeda" : "Putar"}
               onClick={() => {
-                if (!sceneActive && !running && end) go(0);
+                if (!sceneActive && !running && end) jump(0);
                 run(!running);
               }}
             >
@@ -130,50 +169,152 @@ export default function Walkthrough({
         <div className="viewport">
           {sceneActive ? (
             <Diorama running={running} slug={slug} back={() => jump(i)} />
-          ) : (
+          ) : mapMode ? (
             <ChronicleMap
+              ready={ready}
+              era={era}
               frames={steps}
               index={i}
               jump={jump}
               reduced={reduced}
             />
+          ) : (
+            <div className="artWindow">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  className="illustration"
+                  key={i}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.16 }}
+                >
+                  <motion.div
+                    className="lens"
+                    style={{ transformOrigin: point }}
+                    initial={
+                      reduced
+                        ? false
+                        : {
+                            scale: 1.16,
+                            x: (i % 2 ? 1 : -1) * 2 + "%",
+                            y: "1%",
+                          }
+                    }
+                    animate={{ scale: zoom ? 1.38 : 1, x: "0%", y: "0%" }}
+                    transition={camera}
+                  >
+                    <Image
+                      src={art}
+                      alt={"Rekonstruksi artistik · " + step.title}
+                      unoptimized
+                      loading="eager"
+                      width={1024}
+                      height={300}
+                      style={{ objectPosition: point }}
+                    />
+                  </motion.div>
+                  <button
+                    type="button"
+                    className="hotspot"
+                    aria-label={caption}
+                    title={caption}
+                    aria-pressed={zoom}
+                    style={{ left: x + "%", top: y + "%" }}
+                    onClick={() => {
+                      run(false);
+                      setZoom(!zoom);
+                    }}
+                  >
+                    1
+                  </button>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          )}
+          {leaf && !reduced && !sceneActive && (
+            <div
+              key={leaf.to}
+              className={
+                "turnScene " + (leaf.to < leaf.from ? "reverseTurn" : "")
+              }
+              aria-hidden="true"
+              onAnimationEnd={(event) => {
+                if (event.animationName === "paperTurn") setLeaf(null);
+              }}
+            >
+              <div className="leafShadow" />
+              <div className="turnLeaf">
+                {[leaf.from, leaf.to].map((page, side) => {
+                  const [u, v] = illustrations[slug][page];
+                  return (
+                    <div key={page} className={side ? "verso" : "recto"}>
+                      <div className="leafPrint">
+                        {mapMode ? (
+                          <>
+                            <strong>{steps[page].region.name}</strong>
+                            <span>{steps[page].stamp}</span>
+                          </>
+                        ) : (
+                          <Image
+                            src={"/" + slug + "-" + page + ".webp"}
+                            unoptimized
+                            alt=""
+                            width={1024}
+                            height={300}
+                            style={{ objectPosition: u + "% " + v + "%" }}
+                          />
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           )}
         </div>
         <div className="plateFoot">
           {sceneActive ? (
-            "Rekonstruksi artistik · Tokoh anonim"
-          ) : (
+            <button
+              className="accent"
+              onClick={() => {
+                jump(i);
+                setMapMode(false);
+              }}
+            >
+              Kembali ke ilustrasi
+            </button>
+          ) : mapMode ? (
             <>
               <strong>{step.region.name}</strong>
               <span>Skema peristiwa</span>
             </>
+          ) : (
+            <button
+              className="focusNote"
+              aria-pressed={zoom}
+              onClick={() => {
+                run(false);
+                setZoom(!zoom);
+              }}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.strong
+                  key={i}
+                  initial={hidden}
+                  animate={visible}
+                  exit={{ opacity: 0 }}
+                  transition={transition}
+                >
+                  01 · {caption}
+                </motion.strong>
+              </AnimatePresence>
+              {zoom ? <ZoomOut size={18} /> : <ZoomIn size={18} />}
+            </button>
           )}
         </div>
       </div>
       <div className="story">
-        <div className="print">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={i}
-              initial={hidden}
-              animate={visible}
-              exit={{ opacity: 0 }}
-              transition={transition}
-            >
-              <Image
-                src={art}
-                alt=""
-                unoptimized
-                loading="eager"
-                width={886}
-                height={342}
-                style={{
-                  objectPosition: "50% " + [40, 25, 50, 65, 80][i] + "%",
-                }}
-              />
-            </motion.div>
-          </AnimatePresence>
-        </div>
         <div className="copy">
           <small>
             LANGKAH {i + 1}/5 <span>·</span>
@@ -208,6 +349,17 @@ export default function Walkthrough({
               </motion.div>
             </AnimatePresence>
           </div>
+          {battle >= 0 && (
+            <button
+              className="optionalScene"
+              onClick={sceneActive ? () => jump(i) : view3D}
+            >
+              <Box size={15} />
+              {sceneActive
+                ? "Tutup diorama"
+                : "Diorama 3D · " + steps[battle].date}
+            </button>
+          )}
           <div className="neighbors mt-auto">
             <button onClick={() => jump(i - 1)} disabled={!i}>
               <ArrowLeft />

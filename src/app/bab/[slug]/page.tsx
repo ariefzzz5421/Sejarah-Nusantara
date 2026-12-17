@@ -50,7 +50,7 @@ export default async function Page({ params }: Props) {
       <Walkthrough
         key={slug}
         steps={chronology(slug, c.steps, c.start)}
-        cover={c.cover}
+        era={c.slug === "gowa-tallo" ? 2 : c.era}
         slug={slug}
       />
       {realm && (

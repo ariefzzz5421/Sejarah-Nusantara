@@ -78,6 +78,8 @@ fs.mkdirSync(".cache", { recursive: true });
       if ([360, 768, 1280].includes(width))
         await p.screenshot({ path: ".cache/map" + width + ".png" });
       await p.waitForTimeout(250);
+      assert.equal(await p.locator(".spine").count(), 17);
+      await click('[aria-label="Kisi"]');
       await p.selectOption("select", "Bali–Nusa Tenggara");
       await p.waitForSelector(".card:nth-child(3)");
       assert.equal(await p.locator(".card").count(), 3);
@@ -98,6 +100,20 @@ fs.mkdirSync(".cache", { recursive: true });
     await p.setViewportSize({ width: 360, height: 800 });
     await p.goto(url);
     await p.waitForTimeout(350);
+    await p.locator(".archiveShelf").focus();
+    await p.keyboard.press("ArrowLeft");
+    assert.equal(
+      await p.locator(".jacket").getAttribute("data-slug"),
+      "kediri",
+    );
+    await click('[aria-label="Jilid berikutnya"]');
+    assert.equal(
+      await p.locator(".jacket a").getAttribute("href"),
+      "/bab/majapahit",
+    );
+    await click('[aria-label="Daftar"]');
+    await p.waitForSelector(".rows");
+    await click('[aria-label="Kisi"]');
     const urls = await p
       .locator(".card>a:first-child")
       .evaluateAll((links) => links.map((l) => l.href));
@@ -145,7 +161,7 @@ fs.mkdirSync(".cache", { recursive: true });
     }
     for (let i = 1; i <= 5; i++) {
       await p.locator(".tabs button").nth(i).click();
-      assert.equal(await p.locator(".card").count(), [18, 1, 6, 5, 3, 9][i]);
+      assert.equal(await p.locator(".card").count(), [18, 1, 6, 3, 3, 9][i]);
     }
     await click('[aria-label="Reset filter"]');
     await click('[aria-label="Perbesar"]');
@@ -180,6 +196,24 @@ fs.mkdirSync(".cache", { recursive: true });
         assert.deepEqual(metrics.outside, [], link);
         return metrics.height;
       };
+      const checkIllustration = async (j) => {
+        const slug = link.split("/").pop();
+        await p.waitForFunction(
+          (file) => {
+            const art = document.querySelector(".lens img");
+            return art?.src.endsWith(file) && art.naturalWidth > 0;
+          },
+          "/" + slug + "-" + j + ".webp",
+        );
+      };
+      await checkIllustration(0);
+      await click(".hotspot");
+      assert.equal(
+        await p.locator(".hotspot").getAttribute("aria-pressed"),
+        "true",
+      );
+      await click(".focusNote");
+
       const stable = await checkMap();
       for (let j = 1; j <= 4; j++) {
         await click(".story button:last-child");
@@ -191,6 +225,7 @@ fs.mkdirSync(".cache", { recursive: true });
           "step",
         );
         await check(360);
+        await checkIllustration(j);
         assert.equal(await checkMap(), stable, link + " step " + j);
       }
       await click('[aria-label="Reset"]');
@@ -201,6 +236,12 @@ fs.mkdirSync(".cache", { recursive: true });
           .getAttribute("aria-current"),
         "step",
       );
+      await click(".modes > div:first-child button:nth-child(2)");
+      for (let j = 0; j < 5; j++) {
+        await p.locator(".chronology button").nth(j).click();
+        await p.waitForSelector(".landmark");
+        assert.equal(await checkMap(), stable, link + " map step " + j);
+      }
       console.log(link, "OK");
     }
     await click(".detail .neighbors a");
@@ -212,7 +253,7 @@ fs.mkdirSync(".cache", { recursive: true });
     await p.waitForURL(url + "/bab/ternate-tidore");
     for (const name of ["majapahit", "surabaya-1945"]) {
       await p.goto(url + "/bab/" + name);
-      await click(".modes button:last-child");
+      await click(".optionalScene");
       await p.waitForSelector(".cinema span");
       if (await p.locator('[aria-label="Putar"]').count())
         await click('[aria-label="Putar"]');
@@ -221,7 +262,7 @@ fs.mkdirSync(".cache", { recursive: true });
       await click('[aria-label="Putar kamera ke kanan"]');
       await check(360);
       await p.screenshot({ path: ".cache/scene-" + name + ".png" });
-      await click(".modes button:first-child");
+      await click(".modes > div:first-child button:nth-child(2)");
       await p.waitForSelector(".stage .chartPlate");
     }
     await p.goto(url + "/linimasa");

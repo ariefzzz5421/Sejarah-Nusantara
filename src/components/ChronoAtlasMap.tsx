@@ -3,28 +3,22 @@ import { useEffect, useRef, useState } from "react";
 import {
   MapPin,
   Globe2,
+  ArrowUpRight,
   ChevronDown,
   Layers,
   Landmark,
   Ship,
   Flag,
   Mountain,
-  LayoutGrid,
-  List,
-  ArrowUpRight,
   RotateCcw,
   Castle,
   Play,
   Pause,
   X,
-  ArrowRight,
-  BookOpen,
   Check,
-  ScrollText,
 } from "lucide-react";
 import {
   chapters,
-  eras,
   regions,
   yearText,
   context,
@@ -32,7 +26,10 @@ import {
   type Region,
 } from "@/data/nusantara";
 import Link from "next/link";
-import Image from "next/image";
+import NusantaraArchivalShelf from "./NusantaraArchivalShelf";
+import { motion, useReducedMotion } from "motion/react";
+import { atlasEras as eras, profiles, paint, eraOf } from "@/lib/era-motion";
+import type { Era } from "@/data/nusantara";
 import Plate from "./Plate";
 const ticks = [-40000, 1, 500, 1000, 1500, 1700, 1900, 1949];
 const icons = [Mountain, Ship, Landmark, Castle, Flag];
@@ -52,14 +49,39 @@ function year(x: number) {
 }
 export default function ChronoAtlasMap() {
   const [range, setRange] = useState<Span>(full),
-    [place, choose] = useState<Region | "">(""),
-    [list, toggle] = useState(false);
+    [place, choose] = useState<Region | "">("");
   const [layers, setLayers] = useState([true, true, true]),
     [menu, expand] = useState(false);
   const [playing, play] = useState(false);
+  const reduced = useReducedMotion();
+  const [stop, seek] = useState(-1);
+  const tour = chapters.filter(
+    (c) => !place || c.nodes.some((n) => n.region === place),
+  );
+  const focus = tour[stop];
+  function leaveTour() {
+    play(false);
+    seek(-1);
+  }
+  function travel(next: number) {
+    const chapter = tour[next];
+    if (!chapter) {
+      leaveTour();
+      return;
+    }
+    select(chapter.slug === "gowa-tallo" ? 2 : chapter.era);
+    seek(next);
+  }
+
   const [a, b] = range;
   const active = eras.findIndex((e) => a === e.start && b === e.end);
   const all = a === full[0] && b === full[1];
+  const era: Era | undefined = all
+    ? undefined
+    : active >= 0
+      ? (active as Era)
+      : eraOf(b);
+  const transition = reduced ? { duration: 0 } : profiles[era ?? 1].transition;
   const intersects = ({ start, end }: { start: number; end: number }) =>
     end >= a && start <= b;
   const matches = chapters.filter(
@@ -80,18 +102,18 @@ export default function ChronoAtlasMap() {
   useEffect(() => {
     if (!playing) return;
     const t = setTimeout(() => {
-      if (active === 4) play(false);
-      else select(active + 1);
-    }, 3200);
+      if (stop + 1 >= tour.length) play(false);
+      else travel(stop + 1);
+    }, 4200);
     return () => clearTimeout(t);
-  }, [active, playing]);
+  }, [stop, playing, place]);
   function reset() {
     choose("");
-    play(false);
+    leaveTour();
     select(-1);
   }
   return (
-    <main className="wrap">
+    <main className="wrap atlas" style={paint(era)}>
       <div className="heading">
         <h1>Atlas Sejarah Nusantara</h1>
         <div className="flex gap-2 tools">
@@ -102,7 +124,10 @@ export default function ChronoAtlasMap() {
             <select
               value={place}
               aria-label="Wilayah"
-              onChange={(e) => choose(e.target.value as Region | "")}
+              onChange={(e) => {
+                leaveTour();
+                choose(e.target.value as Region | "");
+              }}
             >
               <option value="">Semua Wilayah</option>
               {regions.map((r) => (
@@ -155,10 +180,18 @@ export default function ChronoAtlasMap() {
               key={e.name}
               aria-pressed={i === 0 ? all : active === i - 1}
               onClick={() => {
-                play(false);
+                leaveTour();
                 select(i - 1);
               }}
             >
+              {(i === 0 ? all : active === i - 1) && (
+                <motion.span
+                  aria-hidden
+                  className="eraPill"
+                  layoutId="era-pill"
+                  transition={transition}
+                />
+              )}
               <Icon />
               {e.name}
             </button>
@@ -166,13 +199,28 @@ export default function ChronoAtlasMap() {
         })}
       </div>
       <section className="paper overflow-hidden" aria-label="Peta kronologi">
-        <Plate matches={matches} place={place} layers={layers} a={a} b={b} />
+        <Plate
+          era={era}
+          focus={focus}
+          pause={() => play(false)}
+          matches={matches}
+          place={place}
+          layers={layers}
+          a={a}
+          b={b}
+        />
         <div className="timeline">
           <button
             className="play"
             aria-label={playing ? "Jeda era" : "Putar era"}
             onClick={() => {
-              if (!playing) select(active === 4 ? 0 : active + 1);
+              if (!playing && (stop < 0 || stop === tour.length - 1)) {
+                const from =
+                  stop === -1 && active >= 0
+                    ? tour.findIndex((c) => c.era === active)
+                    : 0;
+                travel(Math.max(0, from));
+              }
               play(!playing);
             }}
           >
@@ -181,7 +229,11 @@ export default function ChronoAtlasMap() {
           <div className="timevalue">
             <strong>Linimasa</strong>
             <small>
-              {yearText(a)} – {yearText(b)}
+              {focus
+                ? focus.slug === "yupa-kutai"
+                  ? "Abad IV M"
+                  : yearText(focus.start)
+                : yearText(a) + " – " + yearText(b)}
             </small>
           </div>
           <div
@@ -192,7 +244,7 @@ export default function ChronoAtlasMap() {
               onClick={(e) => {
                 const box = e.currentTarget.getBoundingClientRect();
                 const x = ((e.clientX - box.left) / box.width) * 100;
-                play(false);
+                leaveTour();
                 setRange(
                   x < (position(a) + position(b)) / 2
                     ? [year(x), b]
@@ -207,13 +259,29 @@ export default function ChronoAtlasMap() {
                 }}
               />
             </div>
+            <motion.div
+              className="tourNeedle"
+              aria-hidden
+              initial={false}
+              animate={{
+                x: position(focus?.start ?? a) + "%",
+                opacity: focus ? 1 : 0,
+              }}
+              transition={
+                reduced || !focus
+                  ? { duration: 0 }
+                  : { duration: 1.35, ease: [0.4, 0, 0.2, 1] }
+              }
+            >
+              <i />
+            </motion.div>
             {ticks.map((t, i) => (
               <button
                 key={t}
                 className="tick"
                 style={{ left: position(t) + "%" }}
                 onClick={() => {
-                  play(false);
+                  leaveTour();
                   setRange([t, t]);
                 }}
               >
@@ -240,12 +308,12 @@ export default function ChronoAtlasMap() {
                       -40000,
                       Math.min(1949, y + change || change),
                     );
-                    play(false);
+                    leaveTour();
                     setRange(i ? [a, Math.max(v, a)] : [Math.min(v, b), b]);
                   }
                 }}
                 onChange={(e) => {
-                  play(false);
+                  leaveTour();
                   const v = year(+e.target.value);
                   setRange(i ? [a, Math.max(v, a)] : [Math.min(v, b), b]);
                 }}
@@ -258,81 +326,7 @@ export default function ChronoAtlasMap() {
         </div>
       </section>
       <section id="katalog">
-        <div className="flex items-center gap-3 mb-4">
-          <BookOpen className="accent" size={25} />
-          <h2>Katalog Bab</h2>
-          <span className="count">{matches.length} Bab</span>
-          <div className="grow border-t border-[var(--line)]" />
-          <div className="view">
-            {[LayoutGrid, List].map((Icon, i) => (
-              <button
-                key={i}
-                aria-pressed={list === !!i}
-                aria-label={i ? "Daftar" : "Kisi"}
-                onClick={() => toggle(!!i)}
-              >
-                <Icon />
-              </button>
-            ))}
-          </div>
-        </div>
-        <div
-          className={
-            list
-              ? "grid gap-4 rows"
-              : "grid gap-5 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr"
-          }
-        >
-          {matches.map((c) => {
-            const index = chapters.indexOf(c);
-            return (
-              <article className="paper card overflow-hidden" key={c.slug}>
-                <Link href={"/bab/" + c.slug}>
-                  <div className="cover">
-                    <Image
-                      src={c.cover}
-                      alt=""
-                      unoptimized
-                      width={617}
-                      height={408}
-                    />
-                    <small>BAB {String(index + 1).padStart(2, "0")}</small>
-                  </div>
-                  <div className="copy">
-                    <small>{c.period}</small>
-                    <h3>{c.title}</h3>
-                    <span className="flex items-center gap-1">
-                      <MapPin size={15} />
-                      {c.area}
-                    </span>
-                    <p>{c.summary}</p>
-                    <b>
-                      Buka bab <ArrowRight />
-                    </b>
-                  </div>
-                </Link>
-                <a
-                  className="source"
-                  href={c.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <ScrollText />
-                  Source · {c.source}
-                  <ArrowUpRight />
-                </a>
-              </article>
-            );
-          })}
-        </div>
-        {!matches.length && (
-          <div className="paper p-6">
-            <p>Belum ada bab lengkap untuk wilayah dan rentang ini.</p>
-            <button className="accent mt-2 font-bold" onClick={reset}>
-              Tampilkan seluruh bab
-            </button>
-          </div>
-        )}
+        <NusantaraArchivalShelf matches={matches} reset={reset} />
         <details
           className="paper mt-5 p-5"
           key={place + matches.length}
