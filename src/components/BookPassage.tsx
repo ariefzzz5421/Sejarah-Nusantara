@@ -89,7 +89,12 @@ export default function BookPassage({ children }: { children: ReactNode }) {
       scene.className = "bindingScene";
       scene.append(book);
       scene.addEventListener("animationend", (event) => {
-        if (event.target === scene && scene.parentNode === root) clear();
+        if (
+          event.animationName === "shelve" &&
+          event.target === scene &&
+          scene.parentNode === root
+        )
+          clear();
       });
       destination.current = "/bab/" + chapter.slug;
       root.replaceChildren(scene);
