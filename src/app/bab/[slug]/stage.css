@@ -1,0 +1,227 @@
+.chronicle {
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+}
+.chronology {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  padding: 0 2%;
+  background: #fbf9f2;
+}
+.chronology button {
+  position: relative;
+  height: 68px;
+  padding-bottom: 17px;
+  font: 500 clamp(10px, 2.8vw, 15px) var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #63584c;
+}
+.chronology button:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  border-top: 1px solid #bcaf9b;
+}
+.chronology button:first-child:before {
+  left: 50%;
+}
+.chronology button:last-child:before {
+  right: 50%;
+}
+.chronology i,
+.chronology b {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  left: 50%;
+  bottom: 14px;
+  margin-left: -4.5px;
+  background: var(--paper);
+  border: 1px solid #988367;
+  border-radius: 100%;
+}
+.chronology b {
+  background: var(--rust);
+  border-color: var(--rust);
+  box-shadow:
+    0 0 0 3px #fcf7ed,
+    0 0 0 4px #aa502c;
+}
+.chronology [aria-current] {
+  font-weight: 750;
+  color: var(--rust);
+}
+.chronicle .stage {
+  justify-content: flex-start;
+}
+.chronicle .modes,
+.plateFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px clamp(9px, 1.5vw, 18px);
+}
+.chronicle .modes > div,
+.chronicle .modes button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.chronicle .modes button {
+  height: 38px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+.chronicle .modes button svg {
+  width: 16px;
+}
+.chronicle .playback button {
+  border-radius: 50%;
+  width: 38px;
+  justify-content: center;
+}
+.viewport {
+  position: relative;
+  aspect-ratio: 3/2;
+  width: 100%;
+  margin-block: auto;
+  background: #eee3ca;
+}
+.chronicle .cinema,
+.chartPlate {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+.landmark[role="button"] {
+  cursor: pointer;
+  outline: none;
+}
+.landmark[role="button"]:is(:focus-visible, :hover) rect {
+  stroke: #66200c;
+  stroke-width: 3px;
+}
+.plateFoot {
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  min-height: 46px;
+  border-top: 1px solid var(--line);
+}
+.plateFoot strong {
+  font: 600 clamp(13px, 1.3vw, 17px) var(--serif);
+  color: #4a3828;
+}
+.plateFoot span {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.plateFoot span:before {
+  content: "";
+  width: 17px;
+  border-top: 2px solid var(--rust);
+}
+.chronicle .story {
+  background: var(--paper);
+}
+.print {
+  height: clamp(130px, 13vw, 188px);
+  position: relative;
+  overflow: hidden;
+  background: #eee4ce;
+}
+.print > div,
+.chronicle .print img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chronicle .copy {
+  gap: 12px;
+  padding: clamp(16px, 1.7vw, 23px);
+}
+.chronicle small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 21px;
+  font-size: clamp(11px, 1vw, 13px);
+  font-variant-numeric: tabular-nums;
+}
+.measure {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+}
+.textBlock {
+  grid-area: 1/1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.textBlock.reserve {
+  visibility: hidden;
+  pointer-events: none;
+}
+.citation {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: auto;
+  color: #754022;
+  font-size: 12px;
+  font-weight: 600;
+  padding-top: 4px;
+}
+.chronicle .neighbors {
+  padding: 7px 0 0;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 800px) {
+  .chronicle {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .chronology button {
+    height: 75px;
+  }
+  .plateFoot {
+    font-size: 12px;
+  }
+}
+@media (max-width: 799px) {
+  .chronicle .stage {
+    border-bottom: 1px solid var(--line);
+  }
+  .chronicle .story .print {
+    height: clamp(126px, 38vw, 225px);
+  }
+}
+@media (max-width: 390px) {
+  .chronicle .modes button {
+    padding-inline: 7px;
+  }
+  .chronicle .modes button svg {
+    width: 14px;
+  }
+  .chronology {
+    padding: 0;
+  }
+  .chronicle .copy {
+    padding: 15px;
+  }
+  .plateFoot {
+    padding-inline: 9px;
+  }
+}

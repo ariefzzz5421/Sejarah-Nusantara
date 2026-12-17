@@ -1,0 +1,119 @@
+.era {
+  max-width: 940px;
+}
+.era p {
+  font-size: clamp(14px, 1.35vw, 16px);
+}
+.spans,
+.thesis {
+  padding: clamp(14px, 3vw, 30px);
+  margin-block: 20px;
+}
+.spans {
+  --offset: clamp(84px, 16vw, 150px);
+}
+.spans .axis {
+  margin-left: var(--offset);
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.spans a {
+  display: grid;
+  grid-template-columns: var(--offset) 1fr;
+  align-items: center;
+  padding: 8px 0;
+  font-size: clamp(13px, 1.4vw, 17px);
+}
+.spans a span {
+  height: 14px;
+  background: #eeeae0;
+  position: relative;
+}
+.spans i {
+  position: absolute;
+  inset-block: 0;
+  background: #aa9978;
+  border-radius: 2px;
+}
+.spans a:nth-of-type(2) i {
+  background: #727c65;
+}
+.spans a:nth-of-type(3) i {
+  background: #b46139;
+}
+.spans a:is(:hover, [aria-current]) i,
+.filters a[aria-current] {
+  background: var(--rust);
+  color: white;
+}
+.spans p {
+  font-size: 12px;
+  margin-top: 12px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.filters a {
+  padding: 0 10px;
+}
+.thesis h2,
+.events h3 {
+  margin: 9px 0;
+}
+.events article {
+  display: grid;
+  position: relative;
+  border-left: 1px solid #c1b29d;
+  margin-left: 8px;
+  padding: 8px 0 25px 23px;
+}
+.events article:before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: -6px;
+  width: 11px;
+  height: 11px;
+  background: var(--rust);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #f4f2ec;
+}
+.events article > div:first-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 700;
+}
+.events article > div:last-child a,
+.thesis a {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--rust);
+  font-weight: 650;
+  font-size: 13px;
+}
+.events a:hover,
+.thesis a:hover {
+  text-decoration: underline;
+}
+@media (min-width: 650px) {
+  .events article {
+    grid-template-columns: 170px 1fr;
+  }
+  .events article > div:first-child {
+    flex-direction: column;
+    align-items: start;
+  }
+  .events h3 {
+    margin-top: 0;
+  }
+  .events small {
+    font-size: 15px;
+  }
+}
