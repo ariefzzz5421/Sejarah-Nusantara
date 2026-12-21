@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 // Atlas playback windows are independent of the archive's overlapping historical periods.
 const windows = [
-  [-40000, 1],
+  [-70000, 1],
   [1, 1500],
   [1500, 1700],
   [1600, 1900],

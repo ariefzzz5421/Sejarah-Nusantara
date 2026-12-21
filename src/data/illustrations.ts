@@ -55,7 +55,7 @@ export const illustrations: Record<
     [43, 43, "Armada di Ambon"],
   ],
   "gowa-tallo": [
-    [53, 39, "Penobatan di Gowa"],
+    [53, 39, "Istana Gowa"],
     [29, 56, "Tekanan armada VOC"],
     [64, 47, "Koalisi militer"],
     [43, 58, "Perundingan Bungaya"],
@@ -106,13 +106,13 @@ export const illustrations: Record<
   "palembang-1947": [
     [39, 49, "Penjagaan di Musi"],
     [68, 47, "Pertahanan di Ilir"],
-    [34, 61, "Penyeberangan Musi"],
+    [34, 61, "Pertempuran di Musi"],
     [57, 41, "Rumah yang rusak"],
     [42, 52, "Perundingan gencatan"],
   ],
   pdri: [
     [54, 32, "Pesawat di Yogyakarta"],
-    [34, 54, "Perjalanan di Sumatera"],
+    [34, 54, "Prakarsa di Sumatera"],
     [62, 44, "Kabinet darurat"],
     [36, 54, "Pemancar radio"],
     [59, 57, "Pengembalian mandat"],

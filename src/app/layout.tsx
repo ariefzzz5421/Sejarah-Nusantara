@@ -41,6 +41,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <BookPassage>{children}</BookPassage>
         <footer className="wrap flex flex-wrap justify-between gap-3">
           <strong>Nusantara Chronicle</strong>
+          <a className="accent font-semibold" href="/koleksi">
+            Koleksi faksimile
+          </a>
           <span>
             Ilustrasi rekonstruksi artistik · Peta dasar ©{" "}
             <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">

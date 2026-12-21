@@ -94,7 +94,16 @@ export default function Walkthrough({
         <p>{s.body}</p>
         <div className="citation">
           <ScrollText size={15} />
-          <span>Sumber · {s.source}</span>
+          <a
+            href={s.source.url}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:underline"
+            title={s.source.detail}
+            aria-label={"Sumber · " + s.source.label + " — " + s.source.detail}
+          >
+            Sumber · {s.source.label}
+          </a>
         </div>
       </>
     );
@@ -287,7 +296,7 @@ export default function Walkthrough({
           ) : mapMode ? (
             <>
               <strong>{step.region.name}</strong>
-              <span>Skema peristiwa</span>
+              <span>{step.route ? "Rute skematis" : "Area sorotan"}</span>
             </>
           ) : (
             <button
@@ -306,7 +315,7 @@ export default function Walkthrough({
                   exit={{ opacity: 0 }}
                   transition={transition}
                 >
-                  01 · {caption}
+                  Rekonstruksi · {caption}
                 </motion.strong>
               </AnimatePresence>
               {zoom ? <ZoomOut size={18} /> : <ZoomIn size={18} />}

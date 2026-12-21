@@ -1,3 +1,4 @@
+import { evidence } from "./evidence";
 import plates from "./plates.json";
 import type { TimelineStep } from "./nusantara";
 
@@ -24,8 +25,7 @@ type Sequence = {
   region: Region;
   focus: Five<number>;
   dates: Five<string>;
-  sources: Five<string>;
-  routes?: Five<string>;
+  routes?: Partial<Record<number, string>>;
   alternate?: Partial<Record<number, Region>>;
 };
 const brantas =
@@ -87,7 +87,6 @@ const single = (
   mark: Mark,
   water?: string,
 ): Region => ({ name: title, plate, marks: [mark], water });
-const repeat = (s: string): Five<string> => [s, s, s, s, s];
 const local: Five<number> = [0, 0, 0, 0, 0];
 const holland: Region = {
   plate: "holland",
@@ -97,26 +96,19 @@ const holland: Region = {
     ["Amsterdam", 346, 110, 353, 182, "1949"],
   ],
 };
+const marga = single("Pulau Bali", "bali", ["Marga", 236, 164, 310, 203]);
 const regions: Record<string, Sequence> = {
   majapahit: {
     region: east,
     alternate: { 3: maritime, 4: coast },
     focus: [0, 1, 1, 0, 1],
     dates: ["1293 M", "±1336 M", "1350 M", "1365 M", "1500-an"],
-    sources: [
-      "Pararaton · Ekspedisi Yuan",
-      "Pararaton · Sumpah Palapa",
-      "Nāgarakṛtāgama · Prasasti Canggu",
-      "Nāgarakṛtāgama · 1365",
-      "Prasasti 1486 · Sejarah Demak",
-    ],
-    routes: [
-      "M319 78 Q317 102 294 110 T276 136 Q250 155 199 151 Q149 149 166 210",
-      "M166 210 Q148 153 196 150 T246 152",
-      "M246 152 Q251 131 263 139 Q291 135 291 115 T319 78",
-      "M165 208 Q155 164 106 179 T77 160 M165 208 Q182 169 207 134 M165 208 C251 172 304 249 339 117",
-      "M314 174 Q291 120 264 136 T209 135",
-    ],
+    routes: {
+      0: "M319 78 Q317 102 294 110 T276 136 Q250 155 199 151 Q149 149 166 210",
+
+      2: "M246 152 Q251 131 263 139 Q291 135 291 115 T319 78",
+      3: "M165 208 Q155 164 106 179 T77 160 M165 208 Q182 169 207 134 M165 208 C251 172 304 249 339 117",
+    },
   },
   kediri: {
     region: {
@@ -129,53 +121,31 @@ const regions: Record<string, Sequence> = {
     },
     focus: [0, 1, 2, 0, 1],
     dates: ["±1042", "1117 M", "1135 M", "1157 M", "1222 M"],
-    sources: [
-      "Tradisi pembagian Airlangga",
-      "Prasasti Pandlegan",
-      "Prasasti Hantang",
-      "Kakawin Bharatayuddha",
-      "Pararaton · Ganter",
-    ],
   },
   sriwijaya: {
     region: river,
     alternate: { 3: sea, 4: sea },
-    focus: [0, 1, 2, 1, 0],
-    dates: ["683 M", "684 M", "686 M", "Abad VII", "1025 M"],
-    sources: [
-      "Prasasti Kedukan Bukit",
-      "Prasasti Talang Tuo",
-      "Prasasti Kota Kapur",
-      "Catatan Yijing",
-      "Prasasti Rajendra Cola I",
-    ],
-    routes: [
-      "M138 201 Q188 208 232 177",
-      "M232 177 Q212 140 226 173",
-      "M232 177 Q244 115 307 126",
-      "M77 160 Q98 121 47 98",
-      "M12 57 Q55 73 47 98 Q96 142 77 160",
-    ],
+    focus: [0, 1, 2, 0, 0],
+    dates: ["683 M", "684 M", "686 M", "671 M", "1025 M"],
+    routes: {
+      0: "M138 201 Q188 208 232 177",
+      3: "M47 98 Q98 121 77 160",
+      4: "M12 57 Q55 73 47 98 Q96 142 77 160",
+    },
   },
   "lukisan-gua": {
     region: {
       plate: "karst",
-      name: "Karst dua pulau",
+      name: "Karst tiga kawasan",
       marks: [
-        ["Maros", 261, 254, 337, 228],
+        ["Maros", 261, 254, 280, 212],
         ["Sangkulirang", 224, 58, 142, 91],
+        ["Muna", 388, 254, 402, 185],
       ],
       legend: ["Selat Makassar", 199, 164],
     },
-    focus: [0, 0, 0, 1, 1],
-    dates: ["Karst", "Tangan", "Kalsit", "Satwa", "Motif"],
-    sources: [
-      "Aubert dkk. · 2014",
-      "Aubert dkk. · 2014",
-      "Aubert dkk. · 2014",
-      "Aubert dkk. · 2018",
-      "Nature · 2014 & 2018",
-    ],
+    focus: [0, 0, 0, 1, 2],
+    dates: ["Karst", "Tangan", "Kalsit", "Satwa", "Muna"],
   },
   "yupa-kutai": {
     region: single(
@@ -186,13 +156,11 @@ const regions: Record<string, Sequence> = {
     ),
     focus: local,
     dates: ["Mahakam", "Aksara", "Silsilah", "Upacara", "Yupa"],
-    sources: repeat("Yupa Mulawarman"),
   },
   "prasasti-blanjong": {
     region: single("Pesisir Bali", "bali", ["Blanjong", 257, 218, 329, 163]),
     focus: local,
-    dates: ["835 Saka", "Sisi I", "Sisi II", "913 M", "Tafsir"],
-    sources: repeat("Prasasti Blanjong"),
+    dates: ["835 Saka", "Sisi I", "Sisi II", "914 M", "Tafsir"],
   },
   "ternate-tidore": {
     region: {
@@ -206,14 +174,8 @@ const regions: Record<string, Sequence> = {
       legend: ["Laut Maluku", 125, 180],
     },
     focus: [0, 0, 1, 0, 2],
+    routes: { 2: "M314 168 Q238 166 222 78", 4: "M144 290 Q214 257 256 289" },
     dates: ["Abad XV", "1512 M", "1521 M", "1575 M", "1605 M"],
-    sources: [
-      "Sejarah Kebudayaan Maluku",
-      "Sejarah Kebudayaan Maluku",
-      "Jurnal Antonio Pigafetta",
-      "Sejarah Kebudayaan Maluku",
-      "Sejarah Kebudayaan Maluku",
-    ],
   },
   "gowa-tallo": {
     region: {
@@ -227,8 +189,8 @@ const regions: Record<string, Sequence> = {
       legend: ["Laut Flores", 334, 271],
     },
     focus: [0, 0, 1, 2, 2],
+    routes: { 1: "M40 212 Q109 238 169 177", 4: "M100 203 Q130 193 170 184" },
     dates: ["1653 M", "1660 M", "1666 M", "1667 M", "1669 M"],
-    sources: repeat("Kajian Benteng Somba Opu"),
   },
   tambora: {
     region: {
@@ -243,7 +205,6 @@ const regions: Record<string, Sequence> = {
     },
     focus: [0, 0, 1, 2, 3],
     dates: ["5–6 Apr", "Petang", "Malam", "Dampak", "Dompu"],
-    sources: repeat("Owen Phillips · Raffles"),
   },
   "sumpah-pemuda": {
     region: {
@@ -258,7 +219,6 @@ const regions: Record<string, Sequence> = {
     },
     focus: [0, 1, 2, 3, 3],
     dates: ["1928", "27 Okt", "Pagi", "Malam", "Putusan"],
-    sources: repeat("Putusan Kongres Pemuda II"),
   },
   "koreri-biak": {
     region: {
@@ -271,8 +231,8 @@ const regions: Record<string, Sequence> = {
       ],
     },
     focus: [0, 0, 0, 1, 2],
-    dates: ["1938", "1938–41", "1941", "8 Mei", "29 Jun"],
-    sources: repeat("F.C. Kamma · Koreri"),
+    routes: { 3: "M293 148 Q328 122 358 176", 4: "M358 176 Q254 231 152 151" },
+    dates: ["±1938", "1938–41", "1941", "8 Mei", "29 Jun"],
   },
   "proklamasi-1945": {
     region: {
@@ -285,14 +245,8 @@ const regions: Record<string, Sequence> = {
       ],
     },
     focus: [0, 1, 0, 0, 2],
+    routes: { 1: "M141 143 Q227 91 323 125", 2: "M323 125 Q227 91 141 143" },
     dates: ["15 Agu", "16 Agu", "Dini hari", "Naskah", "10.00"],
-    sources: [
-      "Sekretariat Negara",
-      "Sekretariat Negara",
-      "Konsep Proklamasi",
-      "Naskah ketikan Proklamasi",
-      "Sekretariat Negara",
-    ],
   },
   "surabaya-1945": {
     region: {
@@ -306,27 +260,13 @@ const regions: Record<string, Sequence> = {
       water: "M223 320 Q267 250 246 192 T246 139 Q217 94 241 65",
     },
     focus: [0, 2, 1, 2, 2],
-    dates: ["25 Okt", "28–29", "30 Okt", "10 Nov", "Nov 45"],
-    sources: repeat("Kemendikdasmen · Hari Pahlawan"),
+    dates: ["25 Okt", "27–29", "30 Okt", "9–10 Nov", "Nov 45"],
   },
   margarana: {
-    region: {
-      plate: "bali",
-      name: "Pulau Bali",
-      marks: [
-        ["Banyupoh", 162, 91, 103, 63],
-        ["Marga", 236, 164, 310, 203],
-      ],
-    },
-    focus: [1, 0, 0, 1, 1],
-    dates: ["Mar 46", "Mei 46", "18 Mei", "20 Nov", "Memori"],
-    sources: [
-      "Pemkab Buleleng",
-      "Surat Ngurah Rai",
-      "Surat Ngurah Rai",
-      "Museum Margarana",
-      "Museum Margarana",
-    ],
+    region: single("Pulau Bali", "bali", ["Bali", 240, 160, 180, 90]),
+    alternate: { 3: marga, 4: marga },
+    focus: local,
+    dates: ["1946", "Mei 46", "18 Mei", "20 Nov", "Memori"],
   },
   "palembang-1947": {
     region: {
@@ -340,7 +280,6 @@ const regions: Record<string, Sequence> = {
     },
     focus: [0, 0, 1, 0, 0],
     dates: ["Des 46", "1 Jan", "Ulu", "3 Jan", "5 Jan"],
-    sources: repeat("Bank Indonesia · Palembang"),
   },
   pdri: {
     region: {
@@ -353,14 +292,7 @@ const regions: Record<string, Sequence> = {
       ],
     },
     focus: [0, 1, 1, 2, 0],
-    dates: ["19 Des", "19–22", "22 Des", "1949", "13 Jul"],
-    sources: [
-      "Telegram mandat · ANRI",
-      "ANRI · PDRI",
-      "Pengumuman PDRI",
-      "Riwayat RRI Bukittinggi",
-      "Sekretariat Kabinet",
-    ],
+    dates: ["19 Des", "19–22", "22 Des", "1948–49", "13 Jul"],
   },
   "hulu-sungai-1949": {
     region: single("Hulu Sungai Selatan", "hulu", [
@@ -372,7 +304,6 @@ const regions: Record<string, Sequence> = {
     ]),
     focus: local,
     dates: ["7 Mei", "9 Mei", "15–16", "17 Mei", "Memori"],
-    sources: repeat("Penguatan dan Pelemahan Persatuan Bangsa"),
   },
   "kedaulatan-1949": {
     alternate: { 2: holland, 3: holland },
@@ -387,8 +318,23 @@ const regions: Record<string, Sequence> = {
     },
     focus: [0, 1, 0, 0, 0],
     dates: ["7 Mei", "Jul–Agu", "23 Agu", "2 Nov", "27 Des"],
-    sources: repeat("Laporan KMB · PBB"),
   },
+};
+const stamps: Record<string, Five<string>> = {
+  "lukisan-gua": [
+    "Plestosen",
+    "≥39.900 th",
+    "≥51.200 th",
+    "≥40.000 th",
+    "≥67.800 th",
+  ],
+  "yupa-kutai": ["Abad IV", "Abad IV", "Abad IV", "Abad IV", "Abad IV"],
+  "prasasti-blanjong": ["914 M", "914 M", "914 M", "914 M", "914 M"],
+  "koreri-biak": ["±1938", "1938–41", "1941", "1942", "1942"],
+  "palembang-1947": ["1946", "1947", "1947", "1947", "1947"],
+  pdri: ["1948", "1948", "1948", "1948–49", "1949"],
+  margarana: ["1946", "1946", "1946", "1946", "Pasca 1946"],
+  "hulu-sungai-1949": ["1949", "1949", "1949", "1949", "Pasca 1949"],
 };
 export function chronology(slug: string, steps: TimelineStep[], year: number) {
   const data = regions[slug];
@@ -397,28 +343,7 @@ export function chronology(slug: string, steps: TimelineStep[], year: number) {
     const focus = data.focus[i];
     const [, lat, width] = plates[region.plate];
     const date = data.dates[i];
-    const stamp =
-      slug === "palembang-1947" && i === 0
-        ? "1946"
-        : slug === "koreri-biak" && i === 1
-          ? "1938–41"
-          : slug === "koreri-biak" && i === 2
-            ? "1941"
-            : slug === "lukisan-gua"
-              ? "~40.000 SM"
-              : slug === "yupa-kutai"
-                ? "Abad IV"
-                : slug === "prasasti-blanjong"
-                  ? "913 M"
-                  : slug === "pdri"
-                    ? i < 3
-                      ? "1948"
-                      : "1949"
-                    : slug === "koreri-biak" && i >= 3
-                      ? "1942"
-                      : year >= 1800
-                        ? String(year)
-                        : date;
+    const stamp = stamps[slug]?.[i] ?? (year >= 1800 ? String(year) : date);
     const scale = (width * 111 * Math.cos((lat * Math.PI) / 180)) / 480;
     const km =
       [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000]
@@ -430,7 +355,7 @@ export function chronology(slug: string, steps: TimelineStep[], year: number) {
       focus,
       dateLabel: date,
       stamp,
-      source: data.sources[i],
+      source: evidence[slug][i],
       route: data.routes?.[i],
       km,
       bar: km / scale,

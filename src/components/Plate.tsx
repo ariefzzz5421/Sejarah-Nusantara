@@ -502,13 +502,13 @@ export default function Plate({
           {layers[0] && (
             <>
               <span className="dot" />
-              Titik sejarah
+              {signals.length ? "Sinyal simbolis" : "Titik sejarah"}
             </>
           )}
           {layers[1] && (
             <>
               <i />
-              Jalur rempah
+              Skema pelayaran
             </>
           )}
         </div>

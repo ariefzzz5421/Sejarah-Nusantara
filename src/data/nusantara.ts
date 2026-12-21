@@ -1,5 +1,5 @@
 export const eras = [
-  { name: "Prasejarah", start: -40000, end: 300 },
+  { name: "Prasejarah", start: -70000, end: 300 },
   { name: "Kerajaan Maritim", start: 300, end: 1500 },
   { name: "Kesultanan", start: 1200, end: 1750 },
   { name: "Kolonial", start: 1600, end: 1908 },
@@ -37,6 +37,8 @@ export type HistoricalChapter = {
   related?: { source: string; url: string }[];
   title: string;
   period: string;
+  // Inclusive Atlas search bounds. Never infer a founding date from these.
+  tourLabel?: string;
   start: number;
   end: number;
   era: Era;
@@ -79,40 +81,40 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Pertempuran merambat dari pusat kota ke dua tepian Musi. Riwayat Palembang memperlihatkan apa yang terjadi ketika pasar, permukiman, dan pelabuhan menjadi medan perang.",
-    source: "Dokumentasi Palembang · Bank Indonesia",
-    url: "https://www.bi.go.id/id/bi-institute/publikasi/Documents/Buku_Sejarah_KPwBI_Palembang.pdf#page=184",
+    source: "Sejarah KPwBI Palembang",
+    url: "https://repository.unsri.ac.id/110125/1/4%20Buku%20Dedi%20Irwanto%20Oedjan%20Mas%20di%20Bumi%20Sriwijaya%20Sejarah_KPwBI_Palembang.pdf#page=184",
     note: "Buku sejarah kantor Bank Indonesia di Palembang memuat kesaksian pelaku dan dokumentasi kerusakan kota. Sebutan lima hari lima malam merujuk pada pertempuran utama. Bentrokan sudah berlangsung pada akhir Desember 1946.",
     steps: [
       step(
         "Desember 1946",
-        "Talang Jawa",
+        "Palembang",
         "Gencatan senjata rapuh",
-        "Bentrokan di Talang Jawa memperuncing ketegangan antara Tentara Republik Indonesia, laskar, dan tentara Belanda.",
+        "Pada 29 Desember, pasukan TRI menyerang di beberapa tempat. Dua hari kemudian, M. Isa mengupayakan gencatan senjata.",
       ),
       step(
         "1 Januari 1947",
         "Ilir",
         "Pertempuran meluas",
-        "Di Seberang Ilir, pertempuran menjangkau Talang Semut, Tengkuruk, dan kawasan Benteng Kuto Besak.",
+        "Pertempuran besar pecah pada 1 Januari. Di Seberang Ilir, pertempuran menjangkau Jalan Tengkuruk dan kawasan Benteng Kuto Besak.",
         "clash",
       ),
       step(
         "Januari 1947",
         "Ulu",
         "Di seberang Musi",
-        "Di Seberang Ulu, warga Bagus Kuning dan Plaju juga menghadapi pertempuran. Sungai memisahkan dua kawasan yang sama-sama terdampak.",
+        "TRI membentuk front Seberang Ulu. Kawasan minyak Plaju menjadi salah satu pusat pertempuran. Di Musi, pasukan di darat dan kapal saling menembak.",
       ),
       step(
         "3 Januari",
         "Kota",
         "Kerusakan di permukiman",
-        "Serangan bom dan mortir merusak bangunan. Foto yang dihimpun Bank Indonesia merekam kebakaran di tengah kota.",
+        "Riwayat Bank Indonesia mencatat serangan bom dan mortir pada hari ketiga. Foto kebakaran dalam buku itu hanya diberi keterangan umum tentang pertempuran.",
       ),
       step(
         "5 Januari",
         "Perundingan",
         "Pertempuran terbuka mereda",
-        "Perundingan menghasilkan gencatan senjata. Pasukan Republik meninggalkan pusat kota dan melanjutkan perjuangan dari luar Palembang.",
+        "Dalam perundingan di Bioskop Elite, TRI dan laskar diminta mundur sejauh 20 kilometer. Pemerintah sipil dan kesatuan angkatan laut tetap di kota.",
       ),
     ],
   },
@@ -180,6 +182,7 @@ const archive: HistoricalChapter[] = [
   },
   {
     slug: "kediri",
+    tourLabel: "±1042 M",
     cover: "/kediri.webp",
     title: "Kediri & Jejak Panjalu di Lembah Brantas",
     period: "Abad XI – 1222 M",
@@ -199,9 +202,23 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Anugerah kepada desa dan puisi istana merekam cara raja-raja Panjalu membina kesetiaan. Kekalahan di Ganter mengubah pusat kuasa di Jawa Timur.",
-    source: "Prasasti Hantang · 1135 M",
+    source: "Pemkot Kediri · Silsilah",
     url: "https://www.kedirikota.go.id/p/dalamberita/6351/silsilah-raja-raja-kerajaan-kediri-dan-asal-usulnya",
-    note: "Kediri dikenal pula sebagai Kadiri atau Panjalu. Sekitar 1042 adalah penanda masa pembagian kekuasaan Airlangga. Bukti tertulis lebih melimpah sejak abad XII. Tahun 1222 menandai berakhirnya dominasi Kertajaya, sementara Daha tetap penting.",
+    related: [
+      {
+        source: "Pemkot Kediri · Pandlegan",
+        url: "https://www.kedirikota.go.id/p/dalamberita/3748/paguyuban-tosan-aji-dan-keris-panji-joyoboyo-kediri-kembali-gelar-pameran-keris-nasioal-ini-jadwal-d",
+      },
+      {
+        source: "Nugroho · Fragmen Prasasti Pandan",
+        url: "https://repositori.kemendikdasmen.go.id/9843/1/05%20VOL.35%20NO.1%20MEI%202015%20AANG%20PAMBUDI%20NUGROHO%20PENELUSURAN%20BEBERAPA%20FRAGMEN%20PRASASTI%20PANDAN%20DI%20RUMAH%20PENDUDUK%20%28DESA%20PANDANKRAJAN%2C%20KECAMATAN%20KEMLAGI%2C%20KABUPATEN%20MOJOKERTO%29.pdf#page=12",
+      },
+      {
+        source: "Sumiyardana · Serat Bratayuda",
+        url: "https://repositori.kemendikdasmen.go.id/34896/1/eca3ac820309f23da1d7086792cdfd4b.pdf#page=5",
+      },
+    ],
+    note: "Kediri dikenal pula sebagai Kadiri atau Panjalu. Sekitar 1042 adalah penanda masa pembagian kekuasaan Airlangga. Riwayat Pemkot Kediri memakai 1041. Pin Panjalu menunjukkan kawasan kerajaan. Letak persis medan Ganter tidak ditetapkan di sini. Tahun 1222 menandai berakhirnya dominasi Kertajaya, sementara Daha tetap penting.",
     steps: [
       step(
         "Sekitar 1042",
@@ -219,7 +236,7 @@ const archive: HistoricalChapter[] = [
         "1135 M",
         "Hantang",
         "Kesetiaan kepada Jayabhaya",
-        "Prasasti Hantang memperingati kesetiaan penduduk kepada Panjalu saat persaingan dengan Janggala.",
+        "Baris ke-13 Prasasti Hantang mengaitkan persetujuan Jayabhaya atas permohonan penduduk dengan kesetiaan mereka menjaga takhta.",
       ),
       step(
         "1157 M",
@@ -231,7 +248,7 @@ const archive: HistoricalChapter[] = [
         "1222 M",
         "Ganter",
         "Kuasa beralih ke Tumapel",
-        "Kertajaya kalah melawan Ken Angrok di Ganter. Tumapel muncul sebagai pusat kekuasaan baru di Jawa Timur.",
+        "Menurut tradisi Jawa, Ken Angrok mengalahkan Kertajaya di dekat Ganter. Tumapel muncul sebagai pusat kekuasaan baru di Jawa Timur.",
         "clash",
       ),
     ],
@@ -275,7 +292,7 @@ const archive: HistoricalChapter[] = [
         "15 Agustus",
         "Jakarta",
         "Berita dari Tokyo",
-        "Kabar Jepang menyerah memicu desakan pemuda agar kemerdekaan segera diumumkan tanpa menunggu keputusan badan bentukan Jepang.",
+        "Berita pengumuman menyerahnya Jepang memicu desakan pemuda agar kemerdekaan segera diumumkan tanpa menunggu keputusan badan bentukan Jepang.",
       ),
       step(
         "16 Agustus",
@@ -324,8 +341,8 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Pertemuan dengan pasukan Sekutu berubah menjadi pertempuran berminggu-minggu. Di antara ultimatum dan siaran radio, warga harus menentukan kapan meninggalkan kota.",
-    source: "Ultimatum Mansergh · November 1945",
-    url: "https://www.kemendikdasmen.go.id/download/file/1462#page=24",
+    source: "Direktorat SMA · Revolusi",
+    url: "https://repositori.kemendikdasmen.go.id/21976/1/XI_Sejarah-Indonesia_KD-3.10_Final.pdf#page=9",
     related: [
       {
         source: "Imperial War Museums · Foto SE 5865",
@@ -338,13 +355,13 @@ const archive: HistoricalChapter[] = [
         "25 Oktober 1945",
         "Pelabuhan",
         "Kedatangan Sekutu",
-        "Pasukan Inggris yang mencakup banyak serdadu India tiba di Surabaya. Salah satu tugas mereka ialah mengurus tawanan perang.",
+        "Pasukan Inggris di bawah pimpinan Brigadir Mallaby tiba di Surabaya pada 25 Oktober. Dua hari kemudian mereka mulai menduduki gedung pemerintahan.",
       ),
       step(
-        "28–29 Oktober",
+        "27–29 Oktober",
         "Kota",
         "Upaya meredakan bentrokan",
-        "Bentrokan meluas. Para pemimpin Republik datang dari Jakarta untuk membantu merundingkan penghentian pertempuran.",
+        "Setelah bentrokan meluas, Soekarno datang ke Surabaya pada 29 Oktober untuk mengupayakan penghentian pertempuran.",
         "clash",
       ),
       step(
@@ -357,14 +374,14 @@ const archive: HistoricalChapter[] = [
         "9–10 November",
         "Ultimatum",
         "Batas waktu terlewati",
-        "Mayor Jenderal Mansergh mengeluarkan ultimatum. Pihak Republik menolaknya. Pada pagi 10 November, serangan besar dimulai.",
+        "Mansergh mengeluarkan ultimatum pada 9 November. Setelah tenggat pukul 06.00 pada 10 November terlewati, pasukan Inggris menyerang.",
         "clash",
       ),
       step(
         "November 1945",
         "Pengungsi",
         "Kota dan ingatan",
-        "Pertempuran berlangsung beberapa pekan. Warga mengungsi ke luar Surabaya. Indonesia kemudian memperingati 10 November sebagai Hari Pahlawan.",
+        "Pertempuran berlangsung beberapa pekan. Indonesia kemudian memperingati 10 November sebagai Hari Pahlawan.",
       ),
     ],
   },
@@ -372,7 +389,7 @@ const archive: HistoricalChapter[] = [
     slug: "margarana",
     cover: "/margarana.webp",
     title: "Surat Ngurah Rai & Puputan Margarana",
-    period: "Maret–November 1946",
+    period: "1946",
     start: 1946,
     end: 1946,
     era: 4,
@@ -389,40 +406,50 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Sebuah surat dari Bali menghubungkan perjuangan setempat dengan diplomasi Republik. Enam bulan setelah surat itu, pertempuran di Marga merenggut nyawa Ngurah Rai.",
-    source: "Surat Ngurah Rai · 18 Mei 1946",
-    url: "https://bulelengkab.go.id/informasi/detail/berita/surat-sakti-ngurah-rai-diserahkan-di-banyupoh-58",
-    note: "Pemerintah Kabupaten Buleleng menelusuri penyerahan surat di Banyupoh. Surat mengungkap pandangan Ngurah Rai tentang wewenang Republik. Pembacaan surat perlu dibedakan dari tradisi peringatan puputan, yaitu perlawanan sampai akhir.",
+    source: "Profil Kecamatan Marga",
+    url: "https://marga.tabanankab.go.id/wp-content/uploads/2025/06/Profil-Marga.pdf#page=11",
+    related: [
+      {
+        source: "IDN Times Bali · Surat Sakti",
+        url: "https://bali.idntimes.com/news/bali/kisah-surat-sakti-pahlawan-ngurah-rai-00-gnww6-m9bf77",
+      },
+      {
+        source: "Pemkab Buleleng · Surat Sakti",
+        url: "https://bulelengkab.go.id/informasi/detail/berita/surat-sakti-ngurah-rai-diserahkan-di-banyupoh-58",
+      },
+    ],
+    note: "Berita Buleleng menyebut Banyupoh dalam kirab peringatan. Lokasi pertukaran surat pada Mei 1946 belum dapat dipastikan. Peta menyorot Bali secara umum hingga pertempuran di Marga. Isi surat mengikuti reproduksi pers.",
     steps: [
       step(
-        "Maret 1946",
+        "1946",
         "Bali",
         "Perebutan wewenang",
-        "Kembalinya Belanda ke Bali menantang kedudukan Republik. Kelompok perjuangan di desa membantu menjaga hubungan antardaerah.",
+        "Kembalinya Belanda ke Bali menantang kedudukan Republik. Ngurah Rai menentang rencana memasukkan Bali ke Negara Indonesia Timur.",
       ),
       step(
         "Mei 1946",
-        "Banyupoh",
+        "Bali",
         "Ajakan berunding",
-        "Letnan Kolonel Termeulen menghubungi I Gusti Ngurah Rai. Siapa yang berwenang menentukan keamanan Bali menjadi pokok sengketa.",
+        "Dalam salinan surat yang dimuat pers, Kapten Konig menyebut Letnan Kolonel Termeulen saat mengajak Ngurah Rai berunding.",
       ),
       step(
         "18 Mei 1946",
-        "Surat",
+        "Bali",
         "Jawaban dari Bali",
-        "Ngurah Rai menegaskan bahwa keamanan Bali menjadi urusan rakyat setempat. Ia menyerahkan diplomasi pada pemimpin Republik di Jawa.",
+        "Dalam jawabannya kepada Termeulen, Ngurah Rai menegaskan bahwa keamanan Bali menjadi urusan rakyat setempat. Ia menyerahkan diplomasi pada pemimpin Republik di Jawa.",
       ),
       step(
         "20 November",
         "Marga",
         "Pertempuran di Tabanan",
-        "Di kawasan Marga, pasukan Ciung Wanara berhadapan dengan pasukan Belanda. Ngurah Rai dan banyak pengikutnya gugur.",
+        "Di Marga, pasukan Ciung Wanara berhadapan dengan pasukan Belanda. Ngurah Rai dan banyak pengikutnya gugur.",
         "clash",
       ),
       step(
         "Sesudah 1946",
         "Margarana",
         "Tempat untuk mengingat",
-        "Di kompleks Margarana, deretan nisan mempertemukan nama-nama pejuang. Setiap nama menghubungkan sejarah perang dengan keluarga di Bali.",
+        "Di Banjar Kelaci, Desa Marga Dauh Puri, Taman Pujaan Bangsa Margarana menjadi tempat untuk mengenang pertempuran 20 November 1946.",
       ),
     ],
   },
@@ -446,12 +473,12 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Saat Yogyakarta diduduki, kegiatan pemerintahan berpindah dari satu tempat ke tempat lain di Sumatera. Radio membuat Republik tetap terdengar.",
-    source: "Peringatan pengumuman PDRI · Halaban",
-    url: "https://peraturan.bpk.go.id/Download/79816/PERBUP%20NO%2041%20HBN%20-%20PERUBAHAN.pdf#page=3",
+    source: "ANRI · PDRI",
+    url: "https://jdih.anri.go.id/storage/artikel-hukums/February2024/JaDuUNmhOZ8suTzsIh0r.pdf#page=3",
     related: [
       {
-        source: "ANRI · Telegram mandat 19 Desember 1948",
-        url: "https://jdih.anri.go.id/storage/artikel-hukums/February2024/JaDuUNmhOZ8suTzsIh0r.pdf#page=3",
+        source: "Sumpur Kudus · Sejarah Minangkabau",
+        url: "https://repositori.kemendikdasmen.go.id/10763/1/sumpur%20kudus.pdf#page=139",
       },
       {
         source: "Sekretariat Kabinet · Kabinet Darurat",
@@ -464,25 +491,25 @@ const archive: HistoricalChapter[] = [
         "19 Desember 1948",
         "Yogyakarta",
         "Ibu kota diduduki",
-        "Belanda menduduki Yogyakarta dan menawan pemimpin Republik. Para pejabat di Sumatera membahas cara melanjutkan pemerintahan.",
+        "Belanda menyerang Yogyakarta. Soekarno dan Hatta mengirim mandat agar Sjafruddin dapat membentuk pemerintahan darurat bila pemerintah pusat lumpuh.",
       ),
       step(
         "19–22 Desember",
-        "Bukittinggi",
-        "Mencari tempat berkumpul",
-        "Sjafruddin Prawiranegara dan rombongan meninggalkan Bukittinggi menuju Halaban di wilayah Lima Puluh Kota.",
+        "Sumatera",
+        "Prakarsa pemerintahan darurat",
+        "Di Sumatera, Sjafruddin Prawiranegara mengusulkan pemerintahan darurat. Gubernur Sumatera T.M. Hasan mendukung prakarsa itu.",
       ),
       step(
         "22 Desember",
         "Halaban",
         "Kabinet darurat diumumkan",
-        "Sjafruddin memimpin Pemerintah Darurat Republik Indonesia. Para pejabat berbagi tanggung jawab agar administrasi tetap berjalan.",
+        "Di Halaban, Sjafruddin memimpin Pemerintah Darurat Republik Indonesia. Para pejabat berbagi tanggung jawab agar administrasi tetap berjalan.",
       ),
       step(
         "1948–1949",
         "Bidar Alam",
         "Radio menghubungkan daerah",
-        "Pemerintahan berpindah, termasuk ke Bidar Alam. Operator radio mengirim kabar antardaerah dan menjaga hubungan dengan wakil Republik di luar negeri.",
+        "Pemerintahan berpindah bersama peralatan komunikasi. Umar Said Noor mengenang tugasnya membawa pemancar radio dari Bidar Alam menuju Calau, Sumpur Kudus dan Silantai.",
       ),
       step(
         "13 Juli 1949",
@@ -513,15 +540,15 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Perundingan di Den Haag menghasilkan penyerahan kedaulatan kepada Republik Indonesia Serikat. Soal Papua bagian barat tetap terbuka.",
-    source: "Piagam Penyerahan Kedaulatan · PBB",
-    url: "https://treaties.un.org/doc/Publication/UNTS/Volume%2069/v69.pdf#page=7",
+    source: "PBB · UNTS 69",
+    url: "https://treaties.un.org/doc/Publication/UNTS/Volume%2069/v69.pdf#page=17",
     related: [
       {
         source: "Komisi PBB untuk Indonesia · Laporan KMB",
         url: "https://digitallibrary.un.org/record/486059/files/S_1417_Add.1-EN.pdf#page=67",
       },
     ],
-    note: "Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945. Dokumen KMB merekam tindakan hukum Belanda terhadap Republik Indonesia Serikat pada 1949. Status Papua bagian barat saat itu masih menjadi sengketa. Penanda Jakarta merujuk pada upacara setempat.",
+    note: "Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945. Dokumen KMB merekam tindakan hukum Belanda terhadap Republik Indonesia Serikat pada 1949. Status Papua bagian barat saat itu masih menjadi sengketa. Untuk tanggal penutupan KMB, bab ini mengikuti modul Direktorat SMA, 2 November. Buku Gedung Agung dipakai untuk upacara Desember saja. Penanda Jakarta merujuk pada upacara setempat.",
     steps: [
       step(
         "7 Mei 1949",
@@ -539,13 +566,13 @@ const archive: HistoricalChapter[] = [
         "23 Agustus",
         "Den Haag",
         "Meja perundingan dibuka",
-        "Belanda, Republik dan BFO berunding dengan bantuan komisi PBB. Susunan negara dan beban utang menjadi bahan perdebatan.",
+        "Di Den Haag, Hatta memimpin delegasi Republik. Perundingan membahas hubungan antara Belanda dan Republik Indonesia Serikat yang akan dibentuk.",
       ),
       step(
         "2 November",
         "Piagam",
         "Kesepakatan dengan satu persoalan terbuka",
-        "Para pihak menyepakati penyerahan kedaulatan. Status Papua bagian barat ditunda untuk perundingan berikutnya.",
+        "Saat KMB ditutup, Pasal 2 piagam mempertahankan status quo Papua bagian barat. Para pihak akan merundingkan status politiknya dalam satu tahun setelah penyerahan kedaulatan.",
       ),
       step(
         "27 Desember",
@@ -557,17 +584,26 @@ const archive: HistoricalChapter[] = [
   },
   {
     slug: "lukisan-gua",
+    tourLabel: "≥67.800 th lalu",
     cover: "/0.webp",
     related: [
       {
-        source: "Maros, Nature (2014)",
-        url: "https://www.nature.com/articles/nature13422",
+        source: "Nature · Karampuang 2024",
+        url: "https://www.nature.com/articles/s41586-024-07541-7",
+      },
+      {
+        source: "Nature · Borneo 2018",
+        url: "https://www.nature.com/articles/s41586-018-0679-9",
+      },
+      {
+        source: "Nature · Muna 2026",
+        url: "https://www.nature.com/articles/s41586-025-09968-y",
       },
     ],
-    title: "Lukisan Gua Maros-Pangkep & Sangkulirang",
-    period: "~40.000 SM",
-    start: -40000,
-    end: -40000,
+    title: "Lukisan Gua Maros-Pangkep, Sangkulirang & Muna",
+    period: "Usia minimum hingga 67.800 tahun",
+    start: -70000,
+    end: -37000,
     era: 0,
     area: "Sulawesi & Kalimantan",
     nodes: [
@@ -587,28 +623,28 @@ const archive: HistoricalChapter[] = [
       },
     ],
     summary:
-      "Cap tangan dan gambar satwa di dua kawasan karst menyimpan petunjuk tentang kehidupan pemburu dan peramu.",
-    source: "Aubert dkk. · Nature, 2014 & 2018",
-    url: "https://www.nature.com/articles/s41586-018-0679-9",
-    note: "Tahun di atlas adalah perkiraan skala waktu. Umur minimum dalam tahun lalu berbeda dari tanggal kalender SM. Diagram membandingkan bukti di dua pulau tanpa mengandaikan migrasi langsung.",
+      "Cap tangan dan gambar satwa di tiga kawasan karst menyimpan petunjuk tentang kehidupan pemburu dan peramu.",
+    source: "Nature · Maros 2014",
+    url: "https://www.nature.com/articles/nature13422",
+    note: "Rentang 70.000–37.000 SM hanya membantu pencarian di Atlas. Peneliti mengukur umur lapisan mineral di atas gambar. Tiap angka menunjukkan usia minimum satu sampel dalam tahun lalu. Kemiripan motif belum membuktikan kontak langsung.",
     steps: [
       step(
         "Bukti 01",
         "Karst",
         "Dinding sebagai bidang gambar",
-        "Di karst Maros-Pangkep, ceruk batu kapur melindungi gambar dari sebagian paparan hujan.",
+        "Di kawasan karst Maros-Pangkep, peneliti mendokumentasikan cap tangan dan gambar satwa pada dinding gua batu kapur.",
       ),
       step(
         "Bukti 02",
         "Maros",
         "Jejak sebuah tangan",
-        "Pigmen di sekitar tangan menghasilkan siluet. Satu cap di Maros berusia sedikitnya 39.900 tahun.",
+        "Pigmen di sekitar tangan menghasilkan siluet. Satu cap di Leang Timpuseng berusia sedikitnya 39.900 tahun.",
       ),
       step(
         "Bukti 03",
         "Kalsit",
         "Membaca lapisan mineral",
-        "Kalsit yang tumbuh di atas pigmen bisa diuji dengan metode uranium–torium. Gambar di bawahnya lebih tua.",
+        "Di Leang Karampuang, penanggalan uranium–torium pada lapisan kalsit menunjukkan bahwa adegan di bawahnya berusia sedikitnya 51.200 tahun.",
       ),
       step(
         "Bukti 04",
@@ -618,18 +654,19 @@ const archive: HistoricalChapter[] = [
       ),
       step(
         "Bukti 05",
-        "Motif",
-        "Membandingkan dua kawasan",
-        "Cap tangan dan satwa muncul di kedua pulau. Kesamaan motif saja belum membuktikan kontak antarkelompok.",
+        "Muna",
+        "Cap tangan di Pulau Muna",
+        "Di Liang Metanduno, Pulau Muna, peneliti menaksir satu cap tangan berusia sedikitnya 67.800 tahun. Hasilnya terbit pada 2026.",
       ),
     ],
   },
   {
     slug: "sriwijaya",
+    tourLabel: "Abad VII M",
     cover: "/1.webp",
     title: "Kedatuan Sriwijaya & Poros Maritim Selat Malaka",
-    period: "683 M – abad XIII",
-    start: 683,
+    period: "Abad VII – abad XIII",
+    start: 671,
     end: 1300,
     era: 1,
     area: "Sumatera",
@@ -644,21 +681,25 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Dari tepian Musi, Sriwijaya menghubungkan komunitas sungai dengan pelabuhan dan pusat belajar Buddha di Asia.",
-    source: "Prasasti Kedukan Bukit · 683 M",
-    url: "https://ejournal.brin.go.id/kalpataru/article/view/2604",
+    source: "Direktorat SMA · Sriwijaya",
+    url: "https://repositori.kemendikdasmen.go.id/21710/1/XI_Sejarah_KD-3.1_Final.pdf#page=11",
     related: [
+      {
+        source: "Sangkhakala · Kedukan Bukit",
+        url: "https://repositori.kemendikdasmen.go.id/7134/1/Sangkhakala%20Vol.%20XIII%20No.%2025-2010.pdf#page=61",
+      },
       {
         source: "Kedatuan Sriwijaya · kajian prasasti",
         url: "https://repositori.kemendikdasmen.go.id/14729/1/Kedatuan%20sriwijaya%20penelitian%20tentang%20sriwijaya.pdf#page=70",
       },
     ],
-    note: "Letak Minanga Tamwan masih diperdebatkan. Titik Palembang menandai lingkungan temuan prasasti. Serangan Cola menjadi batas pembahasan bab ini, sementara riwayat Sriwijaya berlanjut.",
+    note: "Kedukan Bukit memakai 683 M menurut pembacaan 605 Śaka. Literatur lain mencantumkan 682 M. Perjalanan ini belum tentu menandai pendirian kedatuan. Letak Minanga Tamwan masih diperdebatkan. Rute pelayaran bersifat skematis. Titik Palembang menandai lingkungan temuan prasasti. Serangan Cola menjadi batas pembahasan bab ini, sementara riwayat Sriwijaya berlanjut.",
     steps: [
       step(
         "683 M",
         "Musi",
         "Perjalanan Dapunta Hyang",
-        "Prasasti Kedukan Bukit mencatat perjalanan siddhayatra dengan perahu dan rombongan yang bergerak melalui darat.",
+        "Prasasti Kedukan Bukit mencatat perjalanan siddhayatra Dapunta Hyang dengan perahu dan rombongan yang bergerak melalui darat.",
       ),
       step(
         "684 M",
@@ -673,16 +714,16 @@ const archive: HistoricalChapter[] = [
         "Di Pulau Bangka, prasasti berisi ancaman terhadap pembangkang memperlihatkan cara kedatuan menuntut kesetiaan.",
       ),
       step(
-        "Abad ke-7",
+        "Kilas balik · 671 M",
         "Selat",
         "Persinggahan pelajar",
-        "Catatan biksu Yijing menggambarkan Sriwijaya sebagai tempat belajar sebelum melanjutkan pelayaran ke India.",
+        "Menurut pembacaan yang lazim atas catatan Yijing, biksu itu singgah selama enam bulan di Sriwijaya sebelum meneruskan pelayaran ke India.",
       ),
       step(
         "1025 M",
         "Coromandel",
         "Serangan dari seberang teluk",
-        "Prasasti Cola mencatat serangan Rajendra I ke sejumlah pusat niaga. Jaringan pelabuhan itu juga mengundang persaingan.",
+        "Prasasti di India selatan mencatat serangan Rajendra Cola I terhadap Sriwijaya. Serangan ini tidak serta-merta mengakhiri kegiatan pelabuhan.",
       ),
     ],
   },
@@ -706,9 +747,23 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Sumpah Gajah Mada dan kakawin Prapañca memperlihatkan cara istana Majapahit membayangkan hubungan antarpulau.",
-    source: "Pararaton · Sumpah Palapa",
+    source: "Susanto dkk. · Kajian Pararaton",
     url: "https://repository.uinsa.ac.id/id/eprint/396/",
-    note: "Pararaton disusun kemudian. Kakawin Deśawarṇana atau Nāgarakṛtāgama karya Prapañca merupakan pujian istana. Daftar nama tempat dalam kakawin tidak dapat langsung dibaca sebagai batas negara modern.",
+    related: [
+      {
+        source: "Kajian Majapahit · Canggu",
+        url: "https://repositori.kemendikdasmen.go.id/2054/1/Buku%20Majapahit2.pdf#page=33",
+      },
+      {
+        source: "ANRI · Nagarakretagama",
+        url: "https://mow.anri.go.id/warisan-dokumenter/dunia/detail/nagarakretagama-a-complete-description-of-majapahit-life-and-government-in-the-14th-century",
+      },
+      {
+        source: "Kajian Hari Jadi Demak",
+        url: "https://jdih.demakkab.go.id/storage/unduhan/sejarah-dan-hari-jadi-1991.pdf#page=35",
+      },
+    ],
+    note: "Tahun 1527 hanyalah salah satu tafsir yang dipakai untuk batas filter. Pararaton disusun sesudah peristiwa yang dikisahkannya. Kakawin Deśawarṇana atau Nāgarakṛtāgama karya Prapañca merupakan pujian istana. Daftar nama tempat dalam kakawin tidak dapat langsung dibaca sebagai batas negara modern.",
     steps: [
       step(
         "1293 M",
@@ -745,9 +800,10 @@ const archive: HistoricalChapter[] = [
   },
   {
     slug: "ternate-tidore",
+    tourLabel: "Akhir abad XV",
     cover: "/3.webp",
     title: "Kesultanan Ternate–Tidore & Poros Jalur Rempah Dunia",
-    period: "1486 M – 1605 M",
+    period: "Akhir abad XV – 1605 M",
     start: 1486,
     end: 1605,
     era: 2,
@@ -763,7 +819,7 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Cengkih mempertemukan dua kesultanan Maluku Utara dengan pedagang Asia serta utusan Portugis dan Spanyol.",
-    source: "Antonio Pigafetta · Jurnal pelayaran",
+    source: "Antologi Tidore · Hikayat Jojau",
     url: "https://repositori.kemendikdasmen.go.id/33109/1/Buku%203_Antologi%20Cerita%20Rakyat%20Tidore%20Hikayat%20Jojau.pdf#page=115",
     note: "1486 dipakai sebagai awal rentang kajian akhir abad ke-15. Jurnal Pigafetta merekam sudut pandang anggota ekspedisi Eropa. Jaringan dagang lokal telah berkembang sebelum kedatangannya.",
     steps: [
@@ -777,13 +833,13 @@ const archive: HistoricalChapter[] = [
         "1512 M",
         "Ternate",
         "Sekutu baru",
-        "Francisco Serrão tiba di Maluku. Hubungan dengan Ternate membuka jalan bagi kehadiran Portugis yang lebih lama.",
+        "Menurut Hikayat Jojau, Almansur naik takhta di Tidore pada 1512. Di seberang selat, Sultan Bayanullah di Ternate menerima rombongan Portugis pimpinan Serrão.",
       ),
       step(
         "1521 M",
         "Tidore",
         "Pertemuan di Tidore",
-        "Armada ekspedisi Magellan mencapai Tidore setelah kematian pemimpinnya. Pigafetta mencatat pertukaran barang dengan sultan.",
+        "Sultan Almansur menyambut kapal Victoria. Menurut antologi Tidore, ia meminta pejabat dan warga mendirikan pasar bambu untuk berdagang dengan awak Spanyol.",
       ),
       step(
         "1575 M",
@@ -819,21 +875,21 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Keterbukaan pelabuhan Makassar berbenturan dengan ambisi monopoli VOC dan persaingan politik di Sulawesi Selatan.",
-    source: "Perjanjian Bungaya · 1667 M",
-    url: "https://repositori.kemendikdasmen.go.id/27052/2/Benteng%20Somba%20Opu%20Sulawesi%20Selatan.pdf",
+    source: "Kajian Benteng Somba Opu",
+    url: "https://repositori.kemendikdasmen.go.id/27052/2/Benteng%20Somba%20Opu%20Sulawesi%20Selatan.pdf#page=102",
     note: "Kajian Benteng Somba Opu membantu menempatkan isi Perjanjian Bungaya dalam konteks kota pelabuhan. Kepentingan Bone dan sekutu lokal lain turut membentuk jalannya perang.",
     steps: [
       step(
         "1653 M",
         "Gowa",
-        "Sultan Hasanuddin naik takhta",
-        "Hasanuddin mewarisi pusat niaga yang menerima pedagang dari berbagai kawasan Asia dan Eropa.",
+        "Armada Gowa bersiap",
+        "Pada Oktober 1653, Gowa menyiapkan armada menuju Maluku. Bantuan bagi Hitu dan Seram ikut memperuncing perselisihan dengan VOC.",
       ),
       step(
         "1660 M",
         "Makassar",
         "Tekanan atas pelabuhan",
-        "VOC mendesak pembatasan pesaing dagang di Makassar. Perjanjian awal gagal mengakhiri ketegangan.",
+        "Pada 1660 VOC mengirim ekspedisi militer ke Sulawesi Selatan. Tekanan terhadap pelabuhan Gowa memasuki babak baru.",
       ),
       step(
         "1666 M",
@@ -845,13 +901,13 @@ const archive: HistoricalChapter[] = [
         "1667 M",
         "Bungaya",
         "Perjanjian membatasi niaga",
-        "Perjanjian Bungaya memperkuat hak dagang VOC dan membatasi pelayaran Makassar. Konflik segera berlanjut.",
+        "Pada 18 November 1667, Perjanjian Bungaya memperkuat hak dagang VOC dan membatasi pelayaran Makassar. Konflik segera berlanjut.",
       ),
       step(
         "1669 M",
         "Somba Opu",
         "Jatuhnya pusat kerajaan",
-        "Somba Opu jatuh pada Juni 1669. Perubahan politik mendorong sebagian orang Makassar mencari tempat baru di seberang laut.",
+        "Pada 24 Juni 1669, pasukan VOC dan sekutunya menguasai Benteng Somba Opu. Sultan Hasanuddin kemudian mengundurkan diri dan putranya menggantikannya.",
         "clash",
       ),
     ],
@@ -860,7 +916,7 @@ const archive: HistoricalChapter[] = [
   {
     slug: "sumpah-pemuda",
     cover: "/5.webp",
-    title: "Sumpah Pemuda & Kelahiran Bahasa Persatuan",
+    title: "Sumpah Pemuda & Penegasan Bahasa Persatuan",
     period: "1928 M",
     start: 1928,
     end: 1928,
@@ -877,8 +933,14 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Tiga rapat di Batavia mempertemukan organisasi pemuda yang menyepakati satu tanah air, satu bangsa, dan bahasa persatuan.",
-    source: "Putusan Kongres Pemuda II · 1928",
-    url: "https://repositori.kemendikdasmen.go.id/5835/1/IPS%20SMP%20KELOMPOK%20KOMPETENSI%20F.pdf#page=93",
+    source: "Museum Sumpah Pemuda",
+    url: "https://muspada.kemenbud.go.id/sejarah-sumpah-pemuda/",
+    related: [
+      {
+        source: "Kemenpora · Sumpah Pemuda",
+        url: "https://www.kemenpora.go.id/detail/7257/menelusuri-sejarah-di-balik-sumpah-pemuda",
+      },
+    ],
     note: "Keputusan kongres mengakui peran bahasa Indonesia sebagai bahasa persatuan. Bahasa Melayu telah lama digunakan lintas pelabuhan, dan bahasa daerah tetap hidup berdampingan dengannya.",
     steps: [
       step(
@@ -915,6 +977,7 @@ const archive: HistoricalChapter[] = [
   },
   {
     slug: "yupa-kutai",
+    tourLabel: "Abad IV M",
     cover: "/yupa.webp",
     title: "Yupa Muara Kaman & Hadiah Mulawarman",
     period: "Sekitar abad IV M",
@@ -933,8 +996,8 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Siapa yang ingin mengenang pemberian raja? Tujuh tiang bertulis dari tepian Mahakam menghubungkan keluarga Mulawarman dengan para brahmana.",
-    source: "Yupa Mulawarman · Muara Kaman",
-    url: "https://ejournal.brin.go.id/berkalaarkeologi/article/view/4700",
+    source: "AMERTA · Yūpa",
+    url: "https://ejournal.brin.go.id/amerta/article/download/15149/11648#page=1",
     note: "Yupa tidak mencantumkan angka tahun. Rentang 301–400 M mewakili perkiraan abad IV berdasarkan bentuk aksara. Lama pemerintahan Mulawarman belum diketahui. Diagram mengikuti cara membaca prasasti. Huruf pada ilustrasi bersifat rekaan.",
     steps: [
       step(
@@ -973,9 +1036,9 @@ const archive: HistoricalChapter[] = [
     slug: "prasasti-blanjong",
     cover: "/blanjong.webp",
     title: "Prasasti Blanjong & Dua Aksara Sri Kesari",
-    period: "913 M",
-    start: 913,
-    end: 913,
+    period: "914 M",
+    start: 914,
+    end: 914,
     era: 1,
     area: "Sanur · Bali",
     nodes: [
@@ -989,9 +1052,19 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Dua sisi pilar di pesisir Sanur memuat pesan kemenangan Sri Kesari. Perbedaan bahasa dan aksara membuka pertanyaan tentang siapa pembacanya.",
-    source: "Prasasti Blanjong · 835 Saka",
-    url: "https://pariwisata.denpasarkota.go.id/artikel/prasasti-blanjong",
-    note: "Tahun 913 M mengikuti penanggalan Dinas Pariwisata Kota Denpasar. Nama tempat dan gelar dibaca dari sudut pandang istana. Lokasi Gurun dan Swal tidak ditetapkan di peta ini. Ilustrasi pilar tidak mereproduksi pahatan aslinya.",
+    source: "Pemkot Denpasar · Jaya Stambha",
+    url: "https://denpasarkota.go.id/berita/pengingat-peninggalan-cagar-budaya-1110-tahun-prasasti-blanjong-pemkot-denpasar-apresiasi-kegiatan-jaya-stambha",
+    related: [
+      {
+        source: "PPKD Denpasar · 2018",
+        url: "https://kebudayaan.denpasarkota.go.id/public/uploads/download/download_241410041049_pokok-pikiran-kebudayaan-daerah-ppkd-kota-denpasar-tahun-2018.pdf#page=64",
+      },
+      {
+        source: "Dispar Denpasar · Blanjong",
+        url: "https://pariwisata.denpasarkota.go.id/artikel/prasasti-blanjong",
+      },
+    ],
+    note: "Phalguna 835 Śaka bertepatan dengan 914 M menurut Damais. Dinas Pariwisata dan inventaris kebudayaan Denpasar memakai 913 M. Nama tempat dan gelar dibaca dari sudut pandang istana. Lokasi Gurun dan Swal tidak ditetapkan di peta ini. Ilustrasi pilar tidak mereproduksi pahatan aslinya.",
     steps: [
       step(
         "835 Saka",
@@ -1003,7 +1076,7 @@ const archive: HistoricalChapter[] = [
         "Sisi barat laut",
         "Pranagari",
         "Enam baris di satu sisi",
-        "Pada sisi barat laut, pemahat memakai aksara Pranagari. Pembaca dapat mengenali bahasa Bali Kuno di sini.",
+        "Pada sisi barat laut, pemahat memakai aksara Pranagari. Teksnya memuat bahasa Sanskerta dan Bali Kuno.",
       ),
       step(
         "Sisi tenggara",
@@ -1012,7 +1085,7 @@ const archive: HistoricalChapter[] = [
         "Di sisi lain, pemahat memakai aksara Bali Kuno untuk bahasa Sanskerta. Satu bahasa dapat ditulis dengan beragam aksara.",
       ),
       step(
-        "913 M",
+        "914 M",
         "Sri Kesari",
         "Kemenangan menurut istana",
         "Sri Kesari menyatakan kemenangan atas musuh di Gurun dan Swal. Pilar itu mengabadikan cara penguasa ingin diingat.",
@@ -1045,9 +1118,9 @@ const archive: HistoricalChapter[] = [
     ],
     summary:
       "Dari suara yang terdengar sampai Jawa hingga kelaparan di Sumbawa, kesaksian Raja Sanggar membantu menelusuri dampak letusan bagi masyarakat pesisir.",
-    source: "Raja Sanggar · Catatan Owen Phillips",
+    source: "Raffles · Catatan 26",
     url: "https://www.gutenberg.org/files/49843/49843-h/49843-h.htm#Footnote_26_26",
-    note: "Dalam The History of Java, catatan kaki 26, Thomas Stamford Raffles menghimpun laporan dari beberapa tempat. Owen Phillips menuliskan kesaksian Raja Sanggar di Dompu. Teks Inggris ini telah melalui perantara kolonial.",
+    note: "Dalam The History of Java edisi kedua (1830), catatan kaki 26, Thomas Stamford Raffles menghimpun laporan dari beberapa tempat. Owen Phillips menuliskan kesaksian Raja Sanggar di Dompu. Teks Inggris ini telah melalui perantara kolonial.",
     steps: [
       step(
         "5–6 April 1815",
@@ -1083,9 +1156,10 @@ const archive: HistoricalChapter[] = [
   },
   {
     slug: "koreri-biak",
+    tourLabel: "±1938 M",
     cover: "/koreri.webp",
     title: "Angganitha & Gerakan Koreri di Kepulauan Biak",
-    period: "1938 M – 1942 M",
+    period: "Sekitar 1938 – 1942",
     start: 1938,
     end: 1942,
     era: 4,
@@ -1112,7 +1186,7 @@ const archive: HistoricalChapter[] = [
     note: "Bab ini mengikuti Angganitha hingga pemindahannya pada 1942. Gerakan berlanjut sesudahnya. F.C. Kamma, seorang misionaris, menghimpun kesaksian dan laporan tentang Koreri. J.R. Mansoben membahas peran konor dalam kepemimpinan setempat. Penanda menunjukkan pesisir Sowek.",
     steps: [
       step(
-        "1938 M",
+        "Sekitar 1938",
         "Insumbabi",
         "Harapan akan Koreri",
         "Di Insumbabi, dekat Sowek, pengikut Angganitha memaknai kesembuhannya sebagai pertanda datangnya Koreri, masa pembaruan hidup.",
@@ -1166,13 +1240,13 @@ export const context: Record<Region, [string, string, string, string, string]> =
       "Yupa Kutai",
       "Kesultanan Banjar",
       "Perang Banjar",
-      "Proklamasi 17 Mei di Kandangan",
+      "Proklamasi 17 Mei di Hulu Sungai Selatan",
     ],
     Sulawesi: [
-      "Karst Maros-Pangkep",
+      "Karst Maros-Pangkep dan Muna",
       "Tradisi megalitik Lembah Bada",
-      "Gowa-Tallo",
-      "Perang Makassar",
+      "Kesultanan Gowa-Tallo",
+      "Perang Makassar melawan VOC",
       "Jong Celebes",
     ],
     "Bali–Nusa Tenggara": [

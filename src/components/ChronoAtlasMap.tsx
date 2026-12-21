@@ -31,10 +31,10 @@ import { motion, useReducedMotion } from "motion/react";
 import { atlasEras as eras, profiles, paint, eraOf } from "@/lib/era-motion";
 import type { Era } from "@/data/nusantara";
 import Plate from "./Plate";
-const ticks = [-40000, 1, 500, 1000, 1500, 1700, 1900, 1949];
+const ticks = [-70000, 1, 500, 1000, 1500, 1700, 1900, 1949];
 const icons = [Mountain, Ship, Landmark, Castle, Flag];
 type Span = [number, number];
-const full: Span = [-40000, 1949];
+const full: Span = [-70000, 1949];
 function position(y: number) {
   const n = ticks.findIndex((t) => y <= t);
   return n <= 0
@@ -230,9 +230,7 @@ export default function ChronoAtlasMap() {
             <strong>Linimasa</strong>
             <small>
               {focus
-                ? focus.slug === "yupa-kutai"
-                  ? "Abad IV M"
-                  : yearText(focus.start)
+                ? (focus.tourLabel ?? yearText(focus.start))
                 : yearText(a) + " – " + yearText(b)}
             </small>
           </div>
@@ -305,7 +303,7 @@ export default function ChronoAtlasMap() {
                     const change =
                       e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 1;
                     const v = Math.max(
-                      -40000,
+                      -70000,
                       Math.min(1949, y + change || change),
                     );
                     leaveTour();
@@ -354,8 +352,9 @@ export default function ChronoAtlasMap() {
             })}
           </div>
           <p className="mt-4">
-            Topik pengantar mencakup seluruh era terkait. Batas era dapat
-            bertumpang tindih.
+            Rentang tahun adalah jendela pencarian. Topik dapat melintasi
+            beberapa era. Garis pelayaran dan sinyal menggambarkan hubungan
+            antardaerah secara skematis.
           </p>
           {references.map(([label, url]) => (
             <a className="source" key={url} href={url}>

@@ -2,6 +2,21 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const url = process.env.URL || "http://127.0.0.1:3124";
 const fs = require("node:fs");
+const { evidence } = require("../src/data/evidence.ts");
+const { chapters } = require("../src/data/nusantara.ts");
+assert.deepEqual(
+  Object.keys(evidence).sort(),
+  chapters.map((c) => c.slug).sort(),
+);
+for (const chapter of chapters) {
+  const group = evidence[chapter.slug];
+  assert.equal(group.length, 5);
+  assert.equal(new Set(group.map((r) => r.detail)).size, 5);
+  for (const { url, label, detail } of group) {
+    assert.equal(new URL(url).protocol, "https:");
+    assert.ok(label && detail);
+  }
+}
 fs.mkdirSync(".cache", { recursive: true });
 (async () => {
   const b = await chromium.launch({ args: ["--disable-gpu"] });
@@ -170,7 +185,14 @@ fs.mkdirSync(".cache", { recursive: true });
     await click('[aria-label="Tutup layar penuh"]');
     await click('[aria-label="Reset filter"]');
     await p.locator("input[type=range]").first().press("ArrowRight");
-    assert.equal(await p.locator(".card").count(), 17);
+    assert.equal(
+      await p
+        .locator("input[type=range]")
+        .first()
+        .getAttribute("aria-valuetext"),
+      "69.999 SM",
+    );
+    assert.equal(await p.locator(".card").count(), 18);
     await click('[aria-label="Reset filter"]');
     await click(".maros .tag");
     await click(".preview a");
@@ -198,6 +220,15 @@ fs.mkdirSync(".cache", { recursive: true });
       };
       const checkIllustration = async (j) => {
         const slug = link.split("/").pop();
+        const source = p.locator(".textBlock:not(.reserve) .citation a");
+        const expected = evidence[slug][j];
+        await p.waitForFunction(
+          (detail) =>
+            document.querySelector(".textBlock:not(.reserve) .citation a")
+              ?.title === detail,
+          expected.detail,
+        );
+        assert.equal(await source.getAttribute("href"), expected.url);
         await p.waitForFunction(
           (file) => {
             const art = document.querySelector(".lens img");
@@ -240,6 +271,15 @@ fs.mkdirSync(".cache", { recursive: true });
       for (let j = 0; j < 5; j++) {
         await p.locator(".chronology button").nth(j).click();
         await p.waitForSelector(".landmark");
+        const marks = await p.locator(".landmark").allTextContents();
+        if (link.endsWith("/margarana")) {
+          assert.equal(marks.length, 1);
+          assert.ok(marks[0].startsWith(j < 3 ? "Bali" : "Marga"));
+        }
+        if (link.endsWith("/prasasti-blanjong"))
+          assert.match(marks.join(" "), /914 M/);
+        if (link.endsWith("/lukisan-gua"))
+          assert.ok(marks.includes("Muna≥67.800 th"));
         assert.equal(await checkMap(), stable, link + " map step " + j);
       }
       console.log(link, "OK");

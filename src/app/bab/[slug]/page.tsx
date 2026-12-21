@@ -1,4 +1,6 @@
 import { kingdoms } from "@/data/kingdoms";
+import { facsimiles } from "@/data/facsimiles";
+import ArchiveReader from "@/components/ArchiveReader";
 import { chapters } from "@/data/nusantara";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -52,6 +54,11 @@ export default async function Page({ params }: Props) {
         steps={chronology(slug, c.steps, c.start)}
         era={c.slug === "gowa-tallo" ? 2 : c.era}
         slug={slug}
+      />
+      <ArchiveReader
+        key={slug + "-archive"}
+        number={index + 1}
+        entry={facsimiles[slug]}
       />
       {realm && (
         <section className="paper reading">

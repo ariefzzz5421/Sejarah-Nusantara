@@ -21,50 +21,38 @@ export default function ChronicleMap({
 }) {
   const { region, focus, route, stamp, bar, km } = frames[index];
   const [, x, y] = region.marks[focus];
-  const prior = frames[index - 1];
-  const previous =
-    prior?.region.plate === region.plate ? region.marks[prior.focus] : null;
+  // Separate sites do not establish an itinerary. Only draw curated routes.
   const r = 22 + index * 4;
   const trace =
-    era === 3 && previous && previous !== region.marks[focus]
-      ? "M" + previous[1] + " " + previous[2] + " L" + x + " " + y
-      : (route ??
-        (region.plate !== "karst" &&
-        previous &&
-        previous !== region.marks[focus]
-          ? "M" +
-            previous[1] +
-            " " +
-            previous[2] +
-            " Q" +
-            (x + previous[1]) / 2 +
-            " " +
-            (Math.min(y, previous[2]) - 32) +
-            " " +
-            x +
-            " " +
-            y
-          : "M" +
-            (x - r) +
-            " " +
-            y +
-            "a" +
-            r +
-            " " +
-            r * 0.65 +
-            " 0 1 1 " +
-            2 * r +
-            " 0a" +
-            r +
-            " " +
-            r * 0.65 +
-            " 0 1 1 " +
-            -2 * r +
-            " 0"));
+    route ??
+    [
+      "M",
+      x - r,
+      y,
+      "a",
+      r,
+      r * 0.65,
+      0,
+      1,
+      1,
+      2 * r,
+      0,
+      "a",
+      r,
+      r * 0.65,
+      0,
+      1,
+      1,
+      -2 * r,
+      0,
+    ].join(" ");
   const duration = reduced ? 0 : profiles[era].ink;
   const marks = region.marks.map(([name, px, py, lx, ly, referenceYear], m) => {
     const first = frames.findIndex(
-      (f) => f.region.plate === region.plate && f.focus === m,
+      (f) =>
+        f.region.marks[m]?.[0] === name &&
+        f.region.plate === region.plate &&
+        f.focus === m,
     );
     const selected = m === focus;
     const date =
@@ -245,15 +233,7 @@ export default function ChronicleMap({
           era={era}
           live={ready && !reduced}
           small
-          travel={
-            region.plate === "bahari" ||
-            region.plate === "musi" ||
-            !!(
-              previous &&
-              previous !== region.marks[focus] &&
-              (era === 2 || era === 4)
-            )
-          }
+          travel={!!route}
         />
       </motion.g>
       {marks.filter((_, i) => i !== focus)}
